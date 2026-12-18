@@ -2,7 +2,7 @@
 import { mountTask } from "./task-view.js";
 import { taskUrl, getBaseUrl, qrSvg, isLocalHost, LOCAL_WARNING } from "./qr.js";
 import { getCustomTask } from "./custom-tasks.js";
-import { loadSharedTask } from "./workshop.js";
+import { loadSharedTask, shareTask } from "./workshop.js";
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -49,8 +49,29 @@ async function main() {
   document.title = `${task.title} — ЖИ-Зертхана`;
   seo(task, custom);
 
-  $("#qr-open").addEventListener("click", () => {
-    const url = remote ? `${getBaseUrl()}task.html?remote=${encodeURIComponent(remote)}` : taskUrl(task.id);
+  $("#qr-open").addEventListener("click", async () => {
+    let sharedId = remote;
+    // Задача, сохранённая только в этом браузере: сначала загружаем её в общее хранилище, чтобы QR открылся на телефоне
+    if (custom && !sharedId) {
+      const MAP = "zhi-zerthana-shared-ids";
+      const map = JSON.parse(localStorage.getItem(MAP) || "{}");
+      sharedId = map[task.id];
+      if (!sharedId) {
+        const btn = $("#qr-open");
+        btn.disabled = true;
+        try {
+          sharedId = await shareTask(task);
+          map[task.id] = sharedId;
+          localStorage.setItem(MAP, JSON.stringify(map));
+        } catch (e) {
+          alert(`QR жасау мүмкін болмады: ${e.message}`);
+          return;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    }
+    const url = sharedId ? `${getBaseUrl()}task.html?remote=${encodeURIComponent(sharedId)}` : taskUrl(task.id);
     $("#qr-box").innerHTML = qrSvg(url, task.title);
     $("#qr-url").textContent = url;
     const warn = $("#qr-warning");
@@ -58,8 +79,6 @@ async function main() {
     warn.textContent = LOCAL_WARNING;
     $("#qr-dialog").showModal();
   });
-  // Задача учителя хранится только в этом браузере — QR на другом устройстве её не откроет.
-  if (custom) $("#qr-open").hidden = true;
 
   await mountTask(task, document);
 }
