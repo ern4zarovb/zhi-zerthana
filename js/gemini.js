@@ -9,8 +9,8 @@ const CODE_STORAGE = "zhi-zerthana-access-code";
 
 // Стабильные модели из документации Gemini API (проверено 17.12.2026).
 export const MODELS = [
-  { id: "gemini-3.8-flash", label: "gemini-3.8-flash — сапа мен жылдамдық (ұсынылады)" },
-  { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite — ең жылдам, арзан" },
+  { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite — жылдам, тұрақты (ұсынылады)" },
+  { id: "gemini-3.8-flash", label: "gemini-3.8-flash — сапасы жоғары, бірақ жиі жүктелген" },
 ];
 
 export const getKey = () => localStorage.getItem(KEY_STORAGE) || "";
