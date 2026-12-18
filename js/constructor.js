@@ -8,7 +8,7 @@ import { TASK_SCHEMA, systemPrompt, repairMessage, convertTask } from "./generat
 import { validateTask, CATEGORY } from "./task-check.js";
 import { mountTask, setText } from "./task-view.js";
 import { listCustomTasks, saveCustomTask, deleteCustomTask } from "./custom-tasks.js";
-import { listWorkshop, addToWorkshop, deleteFromWorkshop, sendGenerationLog } from "./workshop.js";
+import { listWorkshop, addToWorkshop, deleteFromWorkshop, sendGenerationLog, shareTask } from "./workshop.js";
 
 const MAX_REPAIRS = 2;
 const LOG_KEY = "zhi-zerthana-constructor-log";
@@ -20,6 +20,7 @@ let current = null; // текущая задача
 let view = null; // смонтированный предпросмотр
 let aborter = null;
 let server = { server: false };
+const viaProxy = () => !server.server && Boolean(server.worker && server.gemini); // GitHub Pages + прокси
 
 // ---------- режим и форма ----------
 
@@ -179,7 +180,7 @@ async function generate() {
     logEntry.resolved = !problems.some((p) => p.sev === "error");
     renderReport(task, problems);
     if (logEntry.resolved) {
-      if (server.server) {
+      if (server.server || viaProxy()) {
         status("Тапсырма каталогқа қосылып жатыр…", "busy");
         logEntry.published = await publish(task, false);
       } else {
@@ -242,7 +243,7 @@ function renderReport(task, problems) {
   }
   const hasErrors = problems.some((p) => p.sev === "error");
   // В режиме сервера задача публикуется сама; кнопка нужна только без сервера
-  $("#save").hidden = Boolean(server.server);
+  $("#save").hidden = Boolean(server.server || viaProxy());
   $("#save").disabled = hasErrors;
 }
 
@@ -250,6 +251,23 @@ function renderReport(task, problems) {
 
 async function publish(task, openAfter) {
   if (!task) return null;
+  if (viaProxy()) {
+    try {
+      const id = await shareTask(task);
+      current = { ...task, id };
+      saveCustomTask(current);
+      renderSaved();
+      const box = $("#published");
+      box.hidden = false;
+      box.querySelector("strong").textContent = "Тапсырма сақталды: QR-код телефонда ашылады";
+      box.querySelector("a").href = `task.html?remote=${encodeURIComponent(id)}`;
+      status("Дайын. Тапсырма ашылған бетте «QR-код» батырмасын басыңыз.");
+      if (openAfter) window.open(`task.html?remote=${encodeURIComponent(id)}`, "_blank", "noopener");
+      return id;
+    } catch (e) {
+      status(`Ортақ сақтау мүмкін болмады (${e.message}). Тапсырма тек осы браузерде сақталды.`, "error");
+    }
+  }
   if (!server.server) {
     saveCustomTask(task);
     renderSaved();
@@ -276,7 +294,7 @@ async function renderSaved() {
   const list = $("#saved-list");
   const tasks = server.server
     ? (await listWorkshop()).map((t) => ({ ...t, href: `task.html?id=${encodeURIComponent(t.id)}`, label: `Ш${t.n}` }))
-    : listCustomTasks().map((t) => ({ ...t, href: `task.html?custom=${encodeURIComponent(t.id)}`, local: true }));
+    : listCustomTasks().map((t) => ({ ...t, href: /^u[0-9a-f]{12}$/.test(t.id) ? `task.html?remote=${encodeURIComponent(t.id)}` : `task.html?custom=${encodeURIComponent(t.id)}`, local: true }));
   list.replaceChildren(); // очищаем только после загрузки, чтобы список не «мигал»
   if (!tasks.length) {
     list.innerHTML = `<li class="empty">Әзірге тапсырма жоқ.</li>`;

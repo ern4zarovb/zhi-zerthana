@@ -1,13 +1,16 @@
 // Страница задачи: загружает JSON задачи (из каталога или созданную учителем) и монтирует её.
 import { mountTask } from "./task-view.js";
-import { taskUrl, qrSvg, isLocalHost, LOCAL_WARNING } from "./qr.js";
+import { taskUrl, getBaseUrl, qrSvg, isLocalHost, LOCAL_WARNING } from "./qr.js";
 import { getCustomTask } from "./custom-tasks.js";
+import { loadSharedTask } from "./workshop.js";
 
 const $ = (sel) => document.querySelector(sel);
 
 async function loadTask() {
   const params = new URLSearchParams(location.search);
   const custom = params.get("custom");
+  const remote = params.get("remote");
+  if (remote) return { task: await loadSharedTask(remote), custom: false, remote };
   if (custom) return { task: getCustomTask(custom), custom: true };
   const res = await fetch(`tasks/${params.get("id")}.json`);
   if (!res.ok) throw new Error("not found");
@@ -33,9 +36,9 @@ function seo(task, custom) {
 
 async function main() {
   let task;
-  let custom;
+  let custom, remote;
   try {
-    ({ task, custom } = await loadTask());
+    ({ task, custom, remote } = await loadTask());
     if (!task) throw new Error("not found");
   } catch {
     $("#task-title").textContent = "Тапсырма табылмады";
@@ -47,7 +50,7 @@ async function main() {
   seo(task, custom);
 
   $("#qr-open").addEventListener("click", () => {
-    const url = taskUrl(task.id);
+    const url = remote ? `${getBaseUrl()}task.html?remote=${encodeURIComponent(remote)}` : taskUrl(task.id);
     $("#qr-box").innerHTML = qrSvg(url, task.title);
     $("#qr-url").textContent = url;
     const warn = $("#qr-warning");
