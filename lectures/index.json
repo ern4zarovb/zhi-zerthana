@@ -1,0 +1,7 @@
+{
+  "title": "Дәрістер",
+  "lectures": [
+    { "id": "l01-linear", "n": 1, "title": "Сызықтық функция және оның графигі", "grade": "7-сынып", "topic": "Алгебра", "minutes": 15, "tools": ["desmos", "geogebra"], "art": "linear" },
+    { "id": "l02-quadratic", "n": 2, "title": "Квадраттық функция және парабола", "grade": "8–9-сынып", "topic": "Алгебра", "minutes": 20, "tools": ["desmos", "geogebra"], "art": "quadratic" }
+  ]
+}

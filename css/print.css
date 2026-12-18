@@ -1,0 +1,37 @@
+/* Конспект және шпаргалка: экранда және A4 PDF-те бірдей. */
+@page { size: A4; margin: 12mm; }
+body.print { background: #fff; font-size: 11.5pt; line-height: 1.5; }
+.sheet { width: 186mm; margin: 0 auto; padding: 0; position: relative; }
+.pr-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12mm; padding: 6mm 8mm 0; background: var(--sky); border-radius: 18px; overflow: hidden; margin-bottom: 7mm; }
+.pr-head h1 { font-size: 21pt; margin: 0 0 3mm; letter-spacing: -0.03em; }
+.pr-head .kick { margin: 0 0 2mm; font-weight: 750; font-size: 9.5pt; color: var(--clay-ink); }
+.pr-head .tags { display: flex; gap: 2mm; margin: 0 0 6mm; padding: 0; list-style: none; flex-wrap: wrap; }
+.pr-head .tags li { background: #fff; border-radius: 999px; padding: 0.6mm 3mm; font-weight: 650; font-size: 9pt; }
+.pr-head img { width: 38mm; height: auto; flex: none; margin-bottom: -1px; }
+.pr-sec { break-inside: avoid; margin: 0 0 5mm; }
+.pr-sec h2 { display: flex; align-items: center; gap: 2.5mm; font-size: 13pt; margin: 0 0 2mm; }
+.pr-sec h2::before { content: ""; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 0.6mm var(--ink); flex: none; }
+.pr-sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.6mm; }
+.pr-sec li { padding-left: 6mm; position: relative; }
+.pr-sec li::before { content: ""; position: absolute; left: 1mm; top: 0.62em; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--ink); }
+.pr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; break-inside: avoid; }
+.pr-box { border: 0.5mm solid var(--ink); border-radius: 14px; padding: 4mm 4.5mm; break-inside: avoid; }
+.pr-box h3 { font-size: 11.5pt; margin: 0 0 2mm; }
+.pr-box--d { background: var(--sky); }
+.pr-box--g { background: var(--mint-soft); }
+.pr-box ol { margin: 0; padding: 0 0 0 5mm; display: grid; gap: 1.6mm; font-size: 10.5pt; }
+.pr-box code, .cmd { font: 600 9.5pt "Cascadia Mono", Consolas, monospace; background: rgba(16, 27, 56, 0.9); color: #fff; padding: 0.4mm 2mm; border-radius: 6px; white-space: nowrap; }
+.pr-foot { margin-top: 6mm; padding-top: 3mm; display: flex; justify-content: space-between; font-size: 9pt; color: var(--text-muted); }
+/* шпаргалка */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 6mm; }
+.card-s { border-radius: 14px; padding: 3.5mm 4mm; background: #FFF3C9; break-inside: avoid; text-align: center; min-height: 24mm; display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
+.card-s:nth-child(3n+2) { background: var(--sky); }
+.card-s:nth-child(3n) { background: var(--mint-soft); }
+.card-s h3 { margin: 0; font-size: 9.5pt; font-weight: 700; }
+.card-s .tex { font-size: 14pt; }
+.card-s p { margin: 0; font-weight: 650; font-size: 10.5pt; }
+table.cmds { width: 100%; border-collapse: separate; border-spacing: 0 1.4mm; font-size: 10pt; }
+table.cmds td { padding: 1.4mm 2.5mm; vertical-align: middle; }
+table.cmds td:first-child { width: 58%; }
+table.cmds tr { background: rgba(255, 255, 255, 0.75); }
+@media print { .pr-head, .card-s, .pr-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

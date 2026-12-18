@@ -1,0 +1,55 @@
+/* QR: окно на странице задачи и лист для печати */
+
+.task-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.btn--sm { padding: 6px 12px; min-height: 36px; font-size: var(--fs-xs); }
+
+.qr-dialog { border: 1px solid var(--line); padding: 24px; width: min(380px, 92vw); color: var(--text); }
+.qr-dialog::backdrop { background: rgba(28, 36, 48, 0.45); }
+.qr-dialog h2 { margin-bottom: 4px; }
+.qr-hint { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-sm); }
+.qr-box { background: #fff; border-radius: var(--r-sm); padding: 8px; }
+.qr-box svg, .qr-code svg { display: block; width: 100%; height: auto; }
+.qr-url { font-size: var(--fs-xs); color: var(--text-muted); word-break: break-all; margin: 10px 0; }
+.qr-dialog .actions { justify-content: flex-end; margin-top: 12px; }
+
+/* Лист */
+.qr-page { padding-block: 24px 48px; }
+.qr-controls { padding: 22px; margin-bottom: 24px; }
+.qr-controls h1 { font-size: 1.5rem; }
+.qr-controls p { margin: 0 0 12px; }
+.base-form label { display: block; font-weight: 500; margin-bottom: 6px; }
+.base-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.base-row input {
+  flex: 1 1 280px; font: 500 var(--fs-sm) var(--font-body); padding: 10px 12px; min-height: 44px;
+  border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--text);
+}
+.base-row input:focus { border-color: var(--primary); }
+.qr-controls .feedback { margin-top: 12px; }
+
+.print-title { display: none; }
+.qr-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.qr-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 14px; display: flex; flex-direction: column; gap: 8px; break-inside: avoid;
+}
+.qr-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.qr-head .task-num { font-size: 1.25rem; margin-right: auto; }
+.qr-code { background: #fff; border-radius: var(--r-sm); }
+.qr-card h3 { font-size: 0.875rem; color: var(--text); margin: 0; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .qr-page { width: auto; padding: 0; }
+  .print-title { display: block; text-align: center; margin-bottom: 6mm; }
+  .print-title h2 { font-size: 15pt; margin: 0 0 2mm; }
+  .print-title p { margin: 0; font-size: 9pt; color: #5A6472; }
+  .qr-grid { grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .qr-card { padding: 3mm; gap: 2mm; box-shadow: none; border-color: #B9B3A3; }
+  .qr-card h3 { font-size: 8.5pt; }
+  .badge { font-size: 7pt; }
+}

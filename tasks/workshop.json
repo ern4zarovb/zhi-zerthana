@@ -1,0 +1,50 @@
+{
+  "title": "ЖИ-шеберхана",
+  "tasks": [
+    {
+      "id": "w02",
+      "n": 2,
+      "engine": "geogebra",
+      "title": "Сызықтық функцияның графигі мен коэффициенттері",
+      "grade": "7-сынып",
+      "topic": "ЖИ-шеберхана",
+      "physics": false,
+      "aiError": false,
+      "ready": true,
+      "workshop": true,
+      "source": "фото",
+      "model": "Gemini (gemini-3.8-flash) — мұғалімнің ЖИ-конструкторы",
+      "createdAt": "2026-12-17T15:34:55"
+    },
+    {
+      "id": "w01",
+      "n": 1,
+      "engine": "desmos",
+      "title": "Квадраттық функцияның графигі мен қасиеттері",
+      "grade": "8-сынып",
+      "topic": "ЖИ-шеберхана",
+      "physics": false,
+      "aiError": false,
+      "ready": true,
+      "workshop": true,
+      "source": "мәтін",
+      "model": "Gemini (gemini-3.8-flash) — мұғалімнің ЖИ-конструкторы",
+      "createdAt": "2026-12-17T15:45:32"
+    },
+    {
+      "id": "w03",
+      "n": 3,
+      "engine": "desmos",
+      "title": "Квадраттық функцияның графигі және коэффициенттері",
+      "grade": "9-сынып",
+      "topic": "ЖИ-шеберхана",
+      "physics": false,
+      "aiError": false,
+      "ready": true,
+      "workshop": true,
+      "source": "фото",
+      "model": "Gemini (gemini-3.8-flash) — мұғалімнің ЖИ-конструкторы",
+      "createdAt": "2026-12-18T15:21:45"
+    }
+  ]
+}

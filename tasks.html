@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Барлық тапсырмалар — ЖИ-Зертхана</title>
+  <meta name="description" content="Desmos және GeoGebra сызбаларымен жұмыс істейтін интерактивті математикалық тапсырмалардың толық тізімі: құрал, тақырып және түрі бойынша іздеу мен сүзгі.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#EEF3F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ЖИ-Зертхана">
+  <meta property="og:locale" content="kk_KZ">
+  <meta property="og:title" content="Барлық тапсырмалар — ЖИ-Зертхана">
+  <meta property="og:description" content="Интерактивті математикалық тапсырмалардың толық тізімі: Desmos және GeoGebra.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--seo-->
+  <!--/seo-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Барлық тапсырмалар",
+    "inLanguage": "kk",
+    "isPartOf": {"@type": "WebSite", "name": "ЖИ-Зертхана"}
+  }
+  </script>
+  <script type="application/ld+json" id="ld-tasks"></script>
+  <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero/nursulu-tablet.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/dala.css?v=1797588946">
+  <link rel="stylesheet" href="css/app.css?v=1797588946">
+  <link rel="stylesheet" href="css/home.css?v=1797588946">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/catalog.js?v=1797588946"></script>
+  <script type="module" src="js/tasks-page.js?v=1797588946"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="ЖИ-Зертхана, басты бет">ЖИ-<span>Зертхана</span></a>
+      <nav aria-label="Негізгі мәзір">
+        <a href="index.html#how" class="nav-opt">Ишара қалай жұмыс істейді</a>
+        <a href="lectures.html">Дәрістер</a>
+        <a href="tasks.html" aria-current="page">Тапсырмалар</a>
+        <a href="index.html#teacher" class="nav-opt">Мұғалімге</a>
+        <a href="constructor.html" class="nav-cta">ЖИ-конструктор</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--tasks" aria-labelledby="page-title">
+      <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 1000 700" preserveAspectRatio="none"><path d="M-30 120 C 300 -40 520 520 1040 560"/></svg>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="page-title" class="hero-title">
+            <span class="line"><span>Барлық тапсырмалар</span></span>
+          </h1>
+          <p class="hero-lead">Desmos және GeoGebra сызбаларымен жұмыс істейтін тапсырмалар. Құрал немесе тақырып бойынша таңда, не атауынан іздеп көр.</p>
+          <label class="search">
+            <span class="search-name">Іздеу</span>
+            <input id="task-search" type="search" placeholder="Мысалы: парабола" autocomplete="off" enterkeyhint="search">
+          </label>
+          <p class="found" aria-live="polite">Табылды: <b id="task-count">0</b></p>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-person" src="img/hero/nursulu-tablet.webp" width="900" height="987" alt="Нұрсұлу планшетпен тұр" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="sect sect--white" aria-labelledby="list-title">
+      <div class="wrap">
+        <h2 id="list-title" class="sr-only">Тапсырмалар тізімі</h2>
+        <div id="filters" class="filter-box" role="group" aria-label="Сүзгі">
+          <div class="filters">
+            <button class="chip is-active" data-filter="all" type="button">Барлығы</button>
+            <button class="chip" data-filter="desmos" type="button">Desmos</button>
+            <button class="chip" data-filter="geogebra" type="button">GeoGebra</button>
+            <button class="chip" data-filter="physics" type="button">Физикамен байланыс</button>
+            <button class="chip" data-filter="aiError" type="button">ЖИ қатесін тап</button>
+            <button class="chip" data-filter="workshop" type="button">ЖИ-шеберхана</button>
+          </div>
+          <div class="filters" id="topic-chips" aria-label="Тақырыптар"></div>
+        </div>
+
+        <ul id="catalog" class="catalog board" aria-live="polite"></ul>
+        <div id="task-empty" class="empty" hidden>
+          <img src="img/guides/erzhan-shrug_question.webp" alt="" width="560" height="617" loading="lazy">
+          <p>Ештеңе табылмады. Сүзгіні өзгертіп немесе басқа сөзбен іздеп көр.</p>
+        </div>
+
+        <section id="workshop" class="custom-section" hidden>
+          <div class="workshop-head">
+            <h2>ЖИ-шеберхана</h2>
+            <span class="badge badge--workshop">Мұғалім + Gemini</span>
+          </div>
+          <p class="help-text">Мұғалім есептің мәтінін немесе фотосын ЖИ-конструкторға берді, Gemini интерактивті тапсырма құрастырды, ал жүйе оны автоматты түрде тексеріп, осы бөлімге қосты.</p>
+          <ul id="workshop-catalog" class="catalog board"></ul>
+        </section>
+        <p class="board-more"><button class="chip chip--reset" id="board-reset" type="button" hidden>Терезелерді орнына қайтару</button></p>
+        <div class="more-strip">
+          <div>
+            <h3>Өз есебің бар ма?</h3>
+            <p>Мұғалім есептің мәтінін немесе суретін ЖИ-конструкторға жібереді, Gemini оны интерактивті тапсырмаға айналдырады.</p>
+            <a class="btn btn--sun" href="constructor.html">ЖИ-конструкторды ашу</a>
+          </div>
+          <img class="peek peek--strip" src="img/guides/bekbolat-holding_laptop.webp" alt="" width="560" height="617" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="index.html">ЖИ-<span>Зертхана</span></a>
+        <p>Интерактивті математикалық тапсырмалар топтамасы.</p>
+      </div>
+      <nav aria-label="Төменгі мәзір" class="foot-links">
+        <a href="index.html">Басты бет</a>
+        <a href="constructor.html">ЖИ-конструктор</a>
+        <a href="qr.html">QR-кодтар</a>
+      </nav>
+      <p class="foot-small">Абай атындағы ҚазҰПУ · 6В01502 Математика – Физика · Алматы, 2026<br>Сызбалар: Desmos, GeoGebra · Ишаралар: Gemini</p>
+    </div>
+  </footer>
+</body>
+</html>

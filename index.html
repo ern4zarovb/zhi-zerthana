@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЖИ-Зертхана — Desmos және GeoGebra негізіндегі интерактивті математика тапсырмалары</title>
+  <meta name="description" content="Сызбаны жүгірткімен қозғап, функцияның қалай өзгеретінін көріңіз. Қателессеңіз, жасанды интеллект жауапты айтпай, ишара береді. Desmos және GeoGebra негізіндегі интерактивті математикалық тапсырмалар топтамасы.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Ахметжан Аружан, Тұрсынбек Нұрсұлу, Ұстарбек Ержан, Эрназаров Бекболат">
+  <meta name="theme-color" content="#EEF3F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ЖИ-Зертхана">
+  <meta property="og:locale" content="kk_KZ">
+  <meta property="og:title" content="ЖИ-Зертхана — интерактивті математикалық тапсырмалар">
+  <meta property="og:description" content="Сызбаны қозғап көр. Қателессең, жасанды интеллект ишара береді. Desmos, GeoGebra және Gemini негізінде.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--seo-->
+  <!--/seo-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ЖИ-Зертхана",
+        "alternateName": "Интерактивті математикалық тапсырмалар топтамасы",
+        "inLanguage": "kk",
+        "description": "Desmos және GeoGebra негізіндегі, жасанды интеллект ишаралары бар интерактивті математикалық тапсырмалар."
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Интерактивті математикалық тапсырмалар топтамасы",
+        "inLanguage": "kk",
+        "learningResourceType": "interactive resource",
+        "teaches": "Математика",
+        "educationalLevel": "Орта мектеп",
+        "interactivityType": "active",
+        "author": [
+          {"@type": "Person", "name": "Ахметжан Аружан"},
+          {"@type": "Person", "name": "Тұрсынбек Нұрсұлу"},
+          {"@type": "Person", "name": "Ұстарбек Ержан"},
+          {"@type": "Person", "name": "Эрназаров Бекболат"}
+        ],
+        "publisher": {"@type": "CollegeOrUniversity", "name": "Абай атындағы Қазақ ұлттық педагогикалық университеті"}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero/aruzhan-pointing.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/dala.css?v=1797588946">
+  <link rel="stylesheet" href="css/app.css?v=1797588946">
+  <link rel="stylesheet" href="css/home.css?v=1797588946">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/home.js?v=1797588946"></script>
+  <script type="module" src="js/catalog.js?v=1797588946"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="ЖИ-Зертхана, басты бет">ЖИ-<span>Зертхана</span></a>
+      <nav aria-label="Негізгі мәзір">
+        <a href="#how" class="nav-opt">Ишара қалай жұмыс істейді</a>
+        <a href="lectures.html">Дәрістер</a>
+        <a href="tasks.html">Тапсырмалар</a>
+        <a href="#teacher" class="nav-opt">Мұғалімге</a>
+        <a href="#team" class="nav-opt">Команда</a>
+        <a href="tasks.html" class="nav-cta">Бастау</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Бас экран -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 1000 700" preserveAspectRatio="none"><path d="M-30 690 C 280 720 560 330 1040 70"/></svg>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">
+            <span class="line"><span>Сызбаны қозғап көр.</span></span>
+            <span class="line"><span>Математика өзі жауап береді.</span></span>
+          </h1>
+          <p class="hero-lead">Desmos және GeoGebra негізіндегі интерактивті тапсырмалар. Қателессең, жасанды интеллект жауапты айтпайды, ишара береді.</p>
+          <div class="hero-actions">
+            <a class="btn btn--sun" href="tasks.html">Тапсырмаларды ашу</a>
+            <a class="btn btn--ghost" href="#teacher">Мұғалімге</a>
+          </div>
+          <ul class="hero-tools" aria-label="Қолданылған құралдар"><li>Desmos</li><li>GeoGebra</li><li>Gemini</li></ul>
+        </div>
+
+        <div class="hero-visual">
+          <img class="hero-person" src="img/hero/aruzhan-pointing.webp" width="900" height="1057" alt="Аружан қолымен сызбаға нұсқап тұр" fetchpriority="high">
+          <figure class="demo" aria-label="Параболаны өзгерту мысалы">
+            <figcaption><span>Мысал</span><code>y = a·x²</code></figcaption>
+            <svg class="demo-svg" viewBox="0 0 240 140" aria-hidden="true">
+              <path class="ax" d="M12 76 H228 M120 10 V130"/>
+              <path id="demo-curve" class="curve" d=""/>
+              <circle id="demo-dot" class="dot" r="5.5" cx="180" cy="76"/>
+            </svg>
+            <label class="demo-ctl">
+              <span>a</span>
+              <input id="demo-a" type="range" min="-2" max="2" step="0.1" value="1" aria-describedby="demo-out">
+              <output id="demo-out" for="demo-a">1,0</output>
+            </label>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Идея -->
+    <section class="sect sect--ink" id="idea" aria-labelledby="idea-title">
+      <img class="peek peek--idea" src="img/guides/erzhan-thumbs_up.webp" alt="" width="560" height="617" loading="lazy">
+      <div class="wrap manifesto">
+        <h2 id="idea-title" class="big reveal">Математика — жауап жаттау емес, <em>сызбаның қалай өзгеретінін көру.</em></h2>
+        <ul class="mani-list">
+          <li class="reveal" style="--i:1">
+            <h3>Сызбаны өзің қозғайсың</h3>
+            <p>Жүгірткіні жылжытсаң, график бірден өзгереді. Параметр мен сызба арасындағы байланыс көз алдыңда көрінеді.</p>
+          </li>
+          <li class="reveal" style="--i:2">
+            <h3>Қателесу қорқынышты емес</h3>
+            <p>Жүйе қатенің түрін танып, жауапты айтпай, ишара береді. Үш әрекеттен кейін ғана шешімді көруге болады.</p>
+          </li>
+          <li class="reveal" style="--i:3">
+            <h3>Мұғалім өз тапсырмасын қосады</h3>
+            <p>Есептің мәтінін немесе суретін жібереді, Gemini интерактивті тапсырма құрастырады, жүйе оны тексереді.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Ишара -->
+    <section class="sect" id="how" aria-labelledby="how-title">
+      <div class="wrap split-how">
+        <div class="reveal">
+          <h2 id="how-title" class="big">Ишара қадам-қадаммен беріледі</h2>
+          <ol class="steps">
+            <li><h3>Қате жауап</h3><p>Жүйе қатенің түрін анықтайды.</p></li>
+            <li><h3>Ишара</h3><p>Бірінші ишара бағыт береді, келесілері нақтылай түседі.</p></li>
+            <li><h3>Шешім</h3><p>Үш әрекеттен кейін «Шешімін көру» батырмасы ашылады.</p></li>
+            <li><h3>Дұрыс жауап</h3><p>Тапсырма жабылады, келесі деңгейге өтесің.</p></li>
+          </ol>
+        </div>
+        <div class="mock-wrap reveal" style="--i:1">
+          <div class="mock" id="mock" role="img" aria-label="Тапсырма бетіндегі ишара мысалы: қате жауап, екі ишара және дұрыс жауап">
+            <div class="mock-bar"><span>Сызықтық функция: k және b</span><span class="mock-tag">Мысал</span></div>
+            <div class="mock-body">
+              <p class="mock-st">Сұр нүктелер <i>A</i>(0; 1) және <i>B</i>(2; 5) берілген. Жүгірткілер арқылы <i>k</i> мен <i>b</i> мәндерін табыңыз.</p>
+              <div class="mock-vals"><span><i>k</i> = <b id="mk-k">0</b></span><span><i>b</i> = <b id="mk-b">0</b></span></div>
+              <div class="mock-fb" id="mk-fb"><strong>Ишара 1/3</strong><span>Түзу A нүктесінен өтуі керек. b мәнін тексер.</span></div>
+              <span class="mock-btn">Тексеру</span>
+            </div>
+            <div class="mock-guide" aria-hidden="true">
+              <img data-s="hint" class="on" src="img/guides/nursulu-pointing_right.webp" alt="" width="560" height="617" loading="lazy">
+              <img data-s="ok" src="img/guides/erzhan-thumbs_up.webp" alt="" width="560" height="617" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Тапсырмалар -->
+    <section class="sect sect--white" id="tasks" aria-labelledby="tasks-title">
+      <div class="wrap">
+        <div class="head-row reveal">
+          <div>
+            <h2 id="tasks-title" class="big">Тапсырмалар</h2>
+            <p class="sect-lead">Компьютерде терезені тақырып жолағынан сүйреп, өзіңе ыңғайлы жерге қоюға болады. Әр терезенің ішінде сызбамен жұмыс істейтін тапсырма.</p>
+          </div>
+          <a class="btn btn--sun" href="tasks.html">Барлық тапсырмалар</a>
+        </div>
+        <ul id="catalog" class="catalog board" data-limit="6" aria-live="polite"></ul>
+        <p class="board-more reveal"><button class="chip chip--reset" id="board-reset" type="button" hidden>Терезелерді орнына қайтару</button></p>
+        <div class="more-strip reveal">
+          <div>
+            <h3>Таңдау қиын болса, сүзгі көмектеседі</h3>
+            <p>Толық тізімде тапсырмаларды құрал, тақырып және түрі бойынша сүзуге, атауынан іздеуге болады.</p>
+            <a class="btn" href="tasks.html">Толық тізімге өту</a>
+          </div>
+          <img class="peek peek--strip" src="img/guides/nursulu-pointing_up_idea.webp" alt="" width="560" height="617" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Мұғалімге -->
+    <section class="sect sect--sky" id="teacher" aria-labelledby="teacher-title">
+      <div class="wrap split-teacher">
+        <div class="reveal col-peek">
+          <div class="col-copy">
+          <h2 id="teacher-title" class="big">Есептің суретінен тірі сызба</h2>
+          <p class="sect-lead">Мұғалім есептің мәтінін немесе фотосын ЖИ-конструкторға жібереді. Gemini интерактивті тапсырма құрастырады, жүйе оны тексеріп, «ЖИ-шеберхана» бөліміне қосады.</p>
+          <ol class="flow">
+            <li>Мәтін немесе фото</li>
+            <li>Gemini</li>
+            <li>Жүйе тексереді</li>
+            <li>Каталогта</li>
+          </ol>
+          <a class="btn" href="constructor.html">ЖИ-конструкторды ашу</a>
+          </div>
+          <img class="peek peek--col" src="img/guides/bekbolat-holding_laptop.webp" alt="" width="560" height="617" loading="lazy">
+        </div>
+        <div class="reveal col-main" style="--i:1">
+          <div class="compare" id="compare" style="--pos: 50%">
+            <div class="cmp-paper" aria-hidden="true">
+              <span class="cmp-label">Есеп</span>
+              <p class="cmp-src">8-сынып · Алгебра</p>
+              <p class="cmp-text">Парабола төбесі <i>T</i>(2; −1) нүктесінде, ал түбірлері <i>x</i>₁ = 1 және <i>x</i>₂ = 3. Функцияның <i>a</i>, <i>m</i>, <i>n</i> мәндерін тап.</p>
+              <p class="cmp-text cmp-formula"><i>y</i> = <i>a</i>(<i>x</i> − <i>m</i>)² + <i>n</i></p>
+            </div>
+            <div class="cmp-live" aria-hidden="true">
+              <span class="cmp-label cmp-label--live">Тапсырма</span>
+              <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet">
+                <path class="ax" d="M16 180 H304 M160 18 V228"/>
+                <path class="curve" d="M70 36 Q160 300 250 36"/>
+                <circle class="pt" cx="115" cy="180" r="6"/><circle class="pt" cx="205" cy="180" r="6"/>
+                <circle class="pt pt--top" cx="160" cy="226" r="6"/>
+                <text x="104" y="168">x₁</text><text x="198" y="168">x₂</text><text x="172" y="222">T(2; −1)</text>
+              </svg>
+            </div>
+            <input class="cmp-range" id="cmp-range" type="range" min="4" max="96" value="50" aria-label="Есеп мен тапсырма арасындағы бөлгішті жылжыту">
+            <span class="cmp-handle" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. QR -->
+    <section class="sect sect--ink" id="qr" aria-labelledby="qr-title">
+      <div class="wrap split-qr">
+        <div class="reveal col-peek">
+          <div class="col-copy">
+            <h2 id="qr-title" class="big">Қағаздан телефонға бір сканермен</h2>
+            <p class="sect-lead">Әр тапсырманың өз QR-коды бар. Қағаз парақтағы кодты камерамен сканерлесең, тапсырма телефонда ашылады.</p>
+            <a class="btn btn--sun" href="qr.html">QR-кодтар парағы</a>
+          </div>
+          <img class="peek peek--col" src="img/guides/erzhan-holding_tablet.webp" alt="" width="560" height="617" loading="lazy">
+        </div>
+        <figure class="qr-card col-main reveal" style="--i:1">
+          <div id="qr-demo" class="qr-demo" role="img" aria-label="Тапсырмаға апаратын QR-код мысалы"></div>
+          <figcaption>Мысал: «Сызықтық функция» тапсырмасының коды</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. Команда -->
+    <section class="sect" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="sect-head reveal">
+          <h2 id="team-title" class="big">Команда</h2>
+          <p class="sect-lead">Абай атындағы ҚазҰПУ-дың 3-курс студенттері. Әрқайсысы тапсырмада өз жолбасшысы болып көмектеседі.</p>
+        </div>
+        <ul class="team">
+          <li class="member reveal" style="--i:0">
+            <div class="m-art m-art--sun"><img class="a" src="img/guides/aruzhan-explaining_open.webp" alt="Ахметжан Аружан" width="560" height="617" loading="lazy"><img class="b" src="img/guides/aruzhan-greeting_wave.webp" alt="" width="560" height="617" loading="lazy"></div>
+            <h3>Ахметжан Аружан</h3><p>Теория және әдебиеттер</p>
+          </li>
+          <li class="member reveal" style="--i:1">
+            <div class="m-art m-art--sky"><img class="a" src="img/guides/nursulu-thinking.webp" alt="Тұрсынбек Нұрсұлу" width="560" height="617" loading="lazy"><img class="b" src="img/guides/nursulu-pointing_right.webp" alt="" width="560" height="617" loading="lazy"></div>
+            <h3>Тұрсынбек Нұрсұлу</h3><p>Тапсырмалар және әдістеме</p>
+          </li>
+          <li class="member reveal" style="--i:2">
+            <div class="m-art m-art--clay"><img class="a" src="img/guides/erzhan-thumbs_up.webp" alt="Ұстарбек Ержан" width="560" height="617" loading="lazy"><img class="b" src="img/guides/erzhan-shrug_question.webp" alt="" width="560" height="617" loading="lazy"></div>
+            <h3>Ұстарбек Ержан</h3><p>ЖИ қателері және талдау</p>
+          </li>
+          <li class="member reveal" style="--i:3">
+            <div class="m-art m-art--mint"><img class="a" src="img/guides/bekbolat-pointing_up_idea.webp" alt="Эрназаров Бекболат" width="560" height="617" loading="lazy"><img class="b" src="img/guides/bekbolat-surprised_aha.webp" alt="" width="560" height="617" loading="lazy"></div>
+            <h3>Эрназаров Бекболат</h3><p>Сайт және технологиялар</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Жоба және сұрақтар -->
+    <section class="sect sect--white" id="about" aria-labelledby="about-title">
+      <div class="wrap about-faq">
+        <div class="reveal">
+          <h2 id="about-title" class="big">Жоба туралы</h2>
+          <dl class="facts">
+            <div><dt>Пән</dt><dd>Жасанды интеллект негіздері</dd></div>
+            <div><dt>Тақырып</dt><dd>Desmos және GeoGebra мүмкіндіктерін ЖИ құралдарымен толықтыру</dd></div>
+            <div><dt>Нәтиже</dt><dd>Интерактивті математикалық тапсырмалар топтамасы</dd></div>
+            <div><dt>Құралдар</dt><dd>Desmos, GeoGebra, Gemini</dd></div>
+            <div><dt>Мамандық</dt><dd>6В01502 Математика – Физика, 3-курс</dd></div>
+            <div><dt>Мекеме</dt><dd>Абай атындағы ҚазҰПУ, Алматы, 2026</dd></div>
+          </dl>
+        </div>
+        <div class="reveal" style="--i:1">
+          <h2 class="big big--sm" id="faq-title">Сұрақтар</h2>
+          <div class="faq" aria-labelledby="faq-title">
+            <div class="faq-guide" aria-hidden="true"><span class="hand">Сұрағың бар ма?</span><img src="img/guides/erzhan-shrug_question.webp" alt="" width="560" height="617" loading="lazy"></div>
+            <details name="faq" open>
+              <summary>Жауапты бірден айтып қоя ма?</summary>
+              <p>Жоқ. Қателессең, ишара қадам-қадаммен беріледі. «Шешімін көру» батырмасы үш әрекеттен кейін ғана ашылады.</p>
+            </details>
+            <details name="faq">
+              <summary>Тапсырманы телефонда қалай ашамын?</summary>
+              <p>Тапсырма бетіндегі «QR-код» батырмасын бас немесе QR-кодтар парағын басып шығар. Телефон мен компьютер бір Wi-Fi желісінде болуы керек.</p>
+            </details>
+            <details name="faq">
+              <summary>Тапсырмаларды кім дайындады?</summary>
+              <p>Тапсырмаларды жоба авторлары дайындады. Мұғалім өз есебін ЖИ-конструктор арқылы қоса алады.</p>
+            </details>
+            <details name="faq">
+              <summary>Қандай құралдар қолданылған?</summary>
+              <p>Сызбалар Desmos пен GeoGebra-да жасалған. Ишаралар мен ЖИ-конструктор Gemini негізінде жұмыс істейді.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+      <ul class="crowd" aria-hidden="true">
+        <li><img src="img/guides/aruzhan-greeting_wave.webp" alt="" width="560" height="617" loading="lazy"></li>
+        <li><img src="img/guides/nursulu-conclusion_welcome.webp" alt="" width="560" height="617" loading="lazy"></li>
+        <li><img src="img/guides/erzhan-thumbs_up.webp" alt="" width="560" height="617" loading="lazy"></li>
+        <li><img src="img/guides/bekbolat-pointing_up_idea.webp" alt="" width="560" height="617" loading="lazy"></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="#top">ЖИ-<span>Зертхана</span></a>
+        <p>Интерактивті математикалық тапсырмалар топтамасы.</p>
+      </div>
+      <nav aria-label="Төменгі мәзір" class="foot-links">
+        <a href="lectures.html">Дәрістер</a>
+        <a href="tasks.html">Тапсырмалар</a>
+        <a href="constructor.html">ЖИ-конструктор</a>
+        <a href="qr.html">QR-кодтар</a>
+        <a href="#team">Команда</a>
+      </nav>
+      <p class="foot-small">Абай атындағы ҚазҰПУ · 6В01502 Математика – Физика · Алматы, 2026<br>Сызбалар: Desmos, GeoGebra · Ишаралар: Gemini</p>
+    </div>
+  </footer>
+</body>
+</html>

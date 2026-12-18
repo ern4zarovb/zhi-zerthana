@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>QR-кодтар — ЖИ-Зертхана</title>
+  <link rel="stylesheet" href="css/dala.css?v=1797588946">
+  <link rel="stylesheet" href="css/app.css?v=1797588946">
+  <link rel="stylesheet" href="css/qr.css?v=1797588946">
+  <script type="module" src="js/qr-sheet.js?v=1797588946"></script>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="wrap">
+      <a class="brand" href="index.html">ЖИ-<span>Зертхана</span></a>
+      <nav aria-label="Негізгі мәзір"><a href="tasks.html" class="nav-cta">← Тапсырмалар<span class="hide-sm"> тізімі</span></a></nav>
+    </div>
+  </header>
+
+  <main class="wrap qr-page">
+    <section class="qr-controls card no-print">
+      <img class="qr-pal" src="img/guides/erzhan-holding_tablet.webp" alt="" width="560" height="617" loading="lazy">
+      <h1>Сабаққа арналған QR-кодтар</h1>
+      <p>Парақты басып шығарып, тақтаға іліңіз немесе оқушыларға таратыңыз. Оқушы кодты телефонмен сканерлеп,
+        тапсырманы бірден ашады.</p>
+      <form id="base-form" class="base-form">
+        <label for="base-url">Сайттың мекенжайы</label>
+        <div class="base-row">
+          <input id="base-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Жаңарту</button>
+          <button class="btn btn--ghost" type="button" id="print">Басып шығару</button>
+        </div>
+      </form>
+      <p id="base-warning" class="feedback feedback--hint" hidden></p>
+      <p id="base-error" class="feedback feedback--err" hidden>Мекенжай дұрыс емес. Мысалы: http://192.168.1.10:8000/</p>
+    </section>
+
+    <header class="print-title">
+      <h2>Интерактивті математикалық тапсырмалар топтамасы</h2>
+      <p>ЖИ-Зертхана · Desmos және GeoGebra · телефонның камерасымен сканерлеңіз</p>
+    </header>
+    <ul id="qr-grid" class="qr-grid"></ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тапсырма — ЖИ-Зертхана</title>
+  <meta name="description" id="meta-desc" content="Desmos немесе GeoGebra сызбасымен жұмыс істейтін интерактивті математикалық тапсырма: деңгейлер, автоматты тексеру және ишаралар.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#EEF3F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" id="canon" href="task.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ЖИ-Зертхана">
+  <meta property="og:locale" content="kk_KZ">
+  <meta property="og:title" id="og-title" content="Тапсырма — ЖИ-Зертхана">
+  <script type="application/ld+json" id="ld-task"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/dala.css?v=1797588946">
+  <link rel="stylesheet" href="css/app.css?v=1797588946">
+  <link rel="stylesheet" href="css/qr.css?v=1797588946">
+  <script type="module" src="js/task.js?v=1797588946"></script>
+  <script type="module" src="js/guide.js?v=1797588946"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">ЖИ-<span>Зертхана</span></a>
+      <nav><a href="tasks.html" class="nav-cta">← Тапсырмалар<span class="hide-sm"> топтамасы</span></a></nav>
+    </div>
+  </header>
+
+  <main class="wrap task-layout">
+    <section class="task-panel card" aria-labelledby="task-title">
+      <div class="task-top">
+        <div id="task-meta" class="task-meta"></div>
+        <button id="qr-open" class="btn btn--ghost btn--sm" type="button" aria-haspopup="dialog">QR-код</button>
+      </div>
+      <h1 id="task-title">Жүктелуде…</h1>
+      <p id="task-goal" class="task-goal"></p>
+
+      <div id="levels" class="level-tabs" role="tablist" aria-label="Қиындық деңгейі"></div>
+
+      <div class="statement-box">
+        <h2>Шарты</h2>
+        <p id="statement"></p>
+      </div>
+
+      <div id="controls" class="controls"></div>
+
+      <div class="actions">
+        <button id="check" class="btn" type="button">Тексеру</button>
+        <button id="show-solution" class="btn btn--ghost" type="button" hidden>Шешімін көру</button>
+        <button id="next-level" class="btn btn--ghost" type="button" hidden>Келесі деңгей →</button>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div id="solution" class="solution" hidden>
+        <h3>Шешімі</h3>
+        <p></p>
+      </div>
+    </section>
+
+    <section class="graph-panel card" aria-label="Интерактивті сызба">
+      <div id="graph" class="graph is-loading"></div>
+    </section>
+  </main>
+
+  <dialog id="qr-dialog" class="qr-dialog card" aria-labelledby="qr-title">
+    <h2 id="qr-title">Телефонда ашу</h2>
+    <p class="qr-hint">Телефонның камерасымен QR-кодты сканерлеңіз.</p>
+    <div id="qr-box" class="qr-box"></div>
+    <p id="qr-url" class="qr-url"></p>
+    <p id="qr-warning" class="feedback feedback--hint" hidden></p>
+    <form method="dialog" class="actions">
+      <a class="btn btn--ghost" href="qr.html">Барлық QR-кодтар</a>
+      <button class="btn" type="submit">Жабу</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "id": "t04-oscillation",
+  "engine": "desmos",
+  "title": "Гармоникалық тербеліс: амплитуда, период, бастапқы фаза",
+  "grade": "10–11-сынып",
+  "goal": "Серіппедегі жүктің тербелісін $x(t) = A\\sin(\\omega t + \\varphi)$ функциясымен сипаттау, параметрлердің физикалық мағынасын түсіну.",
+  "meta": { "generatedBy": "Claude (Claude Code), қолмен тексеру қажет", "verifiedBy": "" },
+  "levels": [
+    {
+      "level": "Жеңіл",
+      "statement": "Сары үзік сызық — серіппедегі жүктің тербеліс графигі. $A$, $\\omega$, $\\varphi$ жүгірткілерін таңдап, $x(t) = A\\sin(\\omega t + \\varphi)$ графигін онымен беттестіріңіз.",
+      "axes": { "x": "t, с", "y": "x, см" },
+      "bounds": { "left": -0.5, "right": 7, "bottom": -4.5, "top": 4.5 },
+      "sliders": {
+        "A": { "min": 0.5, "max": 4, "step": 0.5, "start": 1, "unit": "см" },
+        "w": { "tex": "\\omega", "label": "ω", "min": 0.5, "max": 4, "step": 0.5, "start": 1, "unit": "рад/с" },
+        "p": { "tex": "\\varphi", "label": "φ", "min": -3.141592653589793, "max": 3.141592653589793, "step": 0.5235987755982988, "start": 0, "display": "pi" }
+      },
+      "expressions": [
+        { "latex": "y=3\\sin(2x)", "color": "accent", "style": "dashed" },
+        { "latex": "y=A\\sin(\\omega x+\\varphi)", "color": "primary" }
+      ],
+      "check": { "type": "sliders" },
+      "answer": { "A": 3, "w": 2, "p": 0 },
+      "tol": 0.001,
+      "rules": [
+        { "when": [{ "v": "A", "op": "far" }], "hints": [
+          "Амплитуда — тепе-теңдік күйден ең үлкен ауытқу. Графиктің ең жоғарғы нүктесі қандай биіктікте?"
+        ] },
+        { "when": [{ "v": "A", "op": "near" }, { "v": "w", "op": "far" }], "hints": [
+          "Амплитуда дұрыс. Енді периодты анықтаңыз: бір толық тербеліс неше секундқа созылады?",
+          "Период $T = \\pi$ с. Циклдік жиілік $\\omega = \\dfrac{2\\pi}{T}$."
+        ] }
+      ],
+      "fallbackHints": [
+        "$t = 0$ сәтте жүк қай күйде тұр? Бұл бастапқы фазаны анықтайды.",
+        "Алдымен $A$, содан кейін $\\omega$, соңында $\\varphi$ мәнін таңдаңыз."
+      ],
+      "solution": "Ең үлкен ауытқу $3$ см, демек $A = 3$ см. Период $T = \\pi$ с, $\\omega = \\dfrac{2\\pi}{\\pi} = 2$ рад/с. $t = 0$ сәтте $x = 0$ және жүк жоғары қозғалады, сондықтан $\\varphi = 0$. Жауабы: $x(t) = 3\\sin 2t$.",
+      "verify": [{ "type": "sameFunction", "expr": "A*sin(w*x+p)", "target": "3*sin(2*x)" }],
+      "test": { "wrong": { "sliders": { "A": 2, "w": 2, "p": 0 } }, "right": { "sliders": { "A": 3, "w": 2, "p": 0 } } }
+    },
+    {
+      "level": "Орта",
+      "statement": "Жүктің тербеліс амплитудасы $2$ см, периоды $T = \\pi$ с. $t = 0$ сәтте жүк тепе-теңдік күйден оң бағытта қозғала бастайды. Тербеліс графигін салыңыз.",
+      "axes": { "x": "t, с", "y": "x, см" },
+      "bounds": { "left": -0.5, "right": 7, "bottom": -4.5, "top": 4.5 },
+      "sliders": {
+        "A": { "min": 0.5, "max": 4, "step": 0.5, "start": 1, "unit": "см" },
+        "w": { "tex": "\\omega", "label": "ω", "min": 0.5, "max": 4, "step": 0.5, "start": 1, "unit": "рад/с" },
+        "p": { "tex": "\\varphi", "label": "φ", "min": -3.141592653589793, "max": 3.141592653589793, "step": 0.5235987755982988, "start": 0, "display": "pi" }
+      },
+      "expressions": [{ "latex": "y=A\\sin(\\omega x+\\varphi)", "color": "primary" }],
+      "check": { "type": "sliders" },
+      "answer": { "A": 2, "w": 2, "p": 0 },
+      "tol": 0.001,
+      "rules": [
+        { "when": [{ "v": "A", "op": "near" }, { "v": "w", "op": "near", "to": 0.5 }], "hints": [
+          "$\\omega$ мен жиілікті шатастырған жоқсыз ба? $\\omega = \\dfrac{2\\pi}{T}$, ал $T = \\pi$ с."
+        ] },
+        { "when": [{ "v": "A", "op": "near" }, { "v": "w", "op": "near" }, { "v": "p", "op": "near", "to": 3.141592653589793 }], "hints": [
+          "Мұндай фазада жүк $t = 0$ сәтте теріс бағытта қозғалады. Шарт бойынша қозғалыс оң бағытта."
+        ] }
+      ],
+      "fallbackHints": [
+        "Циклдік жиілікті есептеңіз: $\\omega = \\dfrac{2\\pi}{T}$.",
+        "$t = 0$ сәтте $x = 0$ және $x$ өседі. $\\sin$ функциясы қай фазада осылай өзгереді?"
+      ],
+      "solution": "$A = 2$ см, $\\omega = \\dfrac{2\\pi}{\\pi} = 2$ рад/с. $t = 0$ сәтте $x = 0$ және жүк оң бағытта қозғалады, демек $\\varphi = 0$. Жауабы: $x(t) = 2\\sin 2t$.",
+      "verify": [{ "type": "sameFunction", "expr": "A*sin(w*x+p)", "target": "2*sin(2*pi/pi*x)" }],
+      "test": { "wrong": { "sliders": { "A": 2, "w": 0.5, "p": 0 } }, "right": { "sliders": { "A": 2, "w": 2, "p": 0 } } }
+    },
+    {
+      "level": "Күрделі",
+      "statement": "Жүк $t = 0$ сәтте ең жоғарғы нүктеде, $x = 1{,}5$ см. Тербеліс периоды $T = 2\\pi$ с. Тербеліс теңдеуін $x(t) = A\\sin(\\omega t + \\varphi)$ түрінде құрыңыз.",
+      "axes": { "x": "t, с", "y": "x, см" },
+      "bounds": { "left": -0.5, "right": 13, "bottom": -4, "top": 4 },
+      "sliders": {
+        "A": { "min": 0.5, "max": 4, "step": 0.5, "start": 1, "unit": "см" },
+        "w": { "tex": "\\omega", "label": "ω", "min": 0.5, "max": 4, "step": 0.5, "start": 2, "unit": "рад/с" },
+        "p": { "tex": "\\varphi", "label": "φ", "min": -3.141592653589793, "max": 3.141592653589793, "step": 0.5235987755982988, "start": 0, "display": "pi" }
+      },
+      "expressions": [
+        { "latex": "y=A\\sin(\\omega x+\\varphi)", "color": "primary" },
+        { "latex": "(0,1.5)", "color": "accent", "label": "t = 0: x = 1,5 см" }
+      ],
+      "check": { "type": "sliders" },
+      "answer": { "A": 1.5, "w": 1, "p": 1.5707963267948966 },
+      "tol": 0.001,
+      "rules": [
+        { "when": [{ "v": "p", "op": "near", "to": 0 }], "hints": [
+          "$\\varphi = 0$ болса, $t = 0$ сәтте $x = 0$ — жүк тепе-теңдік күйде. Шарт бойынша ол ең жоғарғы нүктеде.",
+          "$\\sin\\varphi = 1$ болатын бұрышты табыңыз."
+        ] },
+        { "when": [{ "v": "p", "op": "near", "to": -1.5707963267948966 }], "hints": [
+          "Бұл фазада жүк $t = 0$ сәтте ең төменгі нүктеде болады. Таңбаны өзгертіңіз."
+        ] },
+        { "when": [{ "v": "w", "op": "near", "to": 2 }], "hints": [
+          "$T = 2\\pi$ с болғанда $\\omega = \\dfrac{2\\pi}{2\\pi}$. Есептеп көріңіз."
+        ] }
+      ],
+      "fallbackHints": [
+        "Ең жоғарғы нүкте — амплитуда: $A = 1{,}5$ см.",
+        "$x(0) = A\\sin\\varphi = A$ болуы үшін $\\sin\\varphi = 1$ болуы керек."
+      ],
+      "solution": "$A = 1{,}5$ см, $\\omega = \\dfrac{2\\pi}{2\\pi} = 1$ рад/с. $x(0) = A\\sin\\varphi = A$, демек $\\varphi = \\dfrac{\\pi}{2}$. Жауабы: $x(t) = 1{,}5\\sin\\left(t + \\dfrac{\\pi}{2}\\right) = 1{,}5\\cos t$.",
+      "verify": [{ "type": "sameFunction", "expr": "A*sin(w*x+p)", "target": "1.5*cos(x)" }],
+      "test": { "wrong": { "sliders": { "A": 1.5, "w": 1, "p": 0 } }, "right": { "sliders": { "A": 1.5, "w": 1, "p": 1.5707963267948966 } } }
+    }
+  ]
+}

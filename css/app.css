@@ -1,0 +1,223 @@
+/* Каталог-доска и страница задачи («Дала»). */
+
+/* ───────── Фильтры ───────── */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  font: 600 var(--fs-sm) var(--font-body);
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  border-radius: 999px; padding: 8px 18px; min-height: 42px; cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.chip:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { background: var(--paper-2); } }
+.chip.is-active { background: var(--ink); color: #fff; }
+.chip--reset { border-style: dashed; margin-left: auto; }
+
+/* ───────── Доска с окнами ───────── */
+.catalog { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 26px 22px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.task-card.win {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(16, 27, 56, 0.08), 0 22px 40px -28px rgba(16, 27, 56, 0.45);
+  transition: box-shadow 220ms var(--ease-out);
+}
+.js .task-card.win:not(.is-in) { opacity: 0; }
+.task-card.win.is-in { animation: win-in 620ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes win-in { from { opacity: 0; transform: translateY(26px) scale(0.97); } }
+.task-card.is-dragging { box-shadow: 0 2px 4px rgba(16, 27, 56, 0.12), 0 34px 60px -24px rgba(16, 27, 56, 0.55); }
+.task-card.is-soon { opacity: 0.6; }
+
+.win-bar {
+  display: flex; align-items: center; gap: 10px; padding: 9px 14px;
+  background: var(--win, var(--sun)); border-bottom: 2px solid var(--ink); border-radius: 17px 17px 0 0;
+  font-weight: 700; font-size: var(--fs-sm); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.is-dragging .win-bar { cursor: grabbing; }
+.win-num { margin-left: auto; font-variant-numeric: tabular-nums; }
+.win-grip { width: 16px; height: 16px; background: radial-gradient(circle, var(--ink) 1.6px, transparent 2.2px) 0 0 / 8px 8px; opacity: 0.7; }
+@media (pointer: coarse) { .win-bar { cursor: default; } .win-grip { display: none; } }
+
+.task-link { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 0 0 18px; color: inherit; text-decoration: none; }
+.win-art { display: block; width: 100%; height: 118px; background: var(--win-soft, var(--sky)); padding: 14px 22px; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; border-bottom: 2px solid var(--ink); }
+.win-art .dot { fill: var(--ink); stroke: none; }
+.win-art .thin { stroke-width: 2.5; }
+.win-art rect { fill: rgba(255, 255, 255, 0.55); }
+.task-name { font-size: 1.1rem; font-weight: 720; letter-spacing: -0.015em; line-height: 1.25; margin: 0; padding-inline: 18px; color: var(--ink); }
+.task-badges { display: flex; flex-wrap: wrap; gap: 6px; padding-inline: 18px; }
+.task-topic { margin-top: auto; padding-inline: 18px; font-size: var(--fs-sm); font-weight: 560; color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .task-card:not(.is-soon):not(.is-dragging):hover { box-shadow: 0 2px 4px rgba(16, 27, 56, 0.1), 0 30px 48px -26px rgba(16, 27, 56, 0.55); }
+  .task-card:not(.is-soon):hover .win-art { background: var(--win); transition: background-color 220ms var(--ease-out); }
+}
+
+.custom-section { margin: 56px 0 8px; }
+.custom-section h3 { margin: 0; font-size: 1.6rem; }
+.help-text { margin: 8px 0 24px; max-width: 44rem; color: var(--text-muted); }
+.workshop-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.badge--workshop { background: #FFE6A3; color: #6B4600; }
+
+/* ───────── Страница задачи ───────── */
+.task-layout {
+  display: grid; gap: 22px; padding-block: 32px 150px;
+  grid-template-columns: minmax(330px, 440px) 1fr; align-items: start;
+}
+.task-panel { position: relative; padding: 28px; display: flex; flex-direction: column; gap: 18px; border-radius: 30px; }
+.task-panel h1 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 780; letter-spacing: -0.03em; margin: 0; }
+.task-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.task-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.task-goal { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+
+.level-tabs { display: flex; gap: 4px; padding: 4px; border: 2px solid var(--ink); border-radius: 999px; }
+.level-tab {
+  flex: 1; font: 650 var(--fs-sm) var(--font-head); color: var(--ink);
+  border: 0; background: transparent; border-radius: 999px; padding: 8px 6px; min-height: 40px; cursor: pointer;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .level-tab:not(.is-active):hover { background: var(--paper-2); } }
+.level-tab.is-active { background: var(--ink); color: #fff; }
+
+.statement-box { background: #FFF3C9; border-radius: 20px; padding: 16px 18px; }
+.statement-box h2, .solution h3 { font-size: var(--fs-sm); font-weight: 700; color: var(--hint); margin: 0 0 6px; letter-spacing: 0; }
+.statement-box p { margin: 0; }
+
+.controls { display: flex; flex-direction: column; gap: 16px; }
+.slider-row label { display: block; font-weight: 560; margin-bottom: 4px; }
+.slider-row .var { font-style: italic; font-family: "Times New Roman", serif; font-size: 1.15em; color: var(--ink-2); }
+.slider-row output { font-weight: 750; font-variant-numeric: tabular-nums; }
+.slider-row input[type="range"] { width: 100%; }
+.slider-scale { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-muted); }
+.answer-row label { display: block; font-weight: 560; margin-bottom: 6px; }
+.answer-input { display: flex; align-items: center; gap: 8px; }
+.answer-input input {
+  font: 700 1.2rem var(--font-head); width: 150px; padding: 10px 16px; min-height: 48px;
+  border: 2.5px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink);
+}
+.answer-input input:focus { outline: none; box-shadow: 0 0 0 4px var(--sun); }
+.controls-note { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
+.slider-row .unit { color: var(--text-muted); font-size: var(--fs-sm); }
+.readout { margin: 0; font-size: var(--fs-sm); }
+.readout strong { font-weight: 750; color: var(--ink-2); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.feedback { animation: fb-in 320ms var(--ease-out); }
+@keyframes fb-in { from { opacity: 0; transform: translateY(8px); } }
+.solution { background: var(--paper-2); border-radius: 18px; padding: 14px 16px; }
+.solution p { margin: 0; }
+
+.graph-panel { overflow: hidden; position: sticky; top: 84px; border-radius: 30px; padding: 0; }
+.graph { width: 100%; height: min(74vh, 660px); min-height: 400px; }
+.graph.is-loading { display: grid; place-items: center; }
+.graph.is-loading::after { content: "Сызба жүктелуде…"; color: var(--text-muted); font-family: var(--font-hand); font-size: 1.8rem; }
+.graph-error { padding: 24px; color: var(--err); }
+
+@media (max-width: 860px) {
+  .task-layout { grid-template-columns: 1fr; padding-top: 20px; }
+  .graph-panel { position: static; order: -1; }
+  .graph { height: 46vh; min-height: 300px; }
+}
+@media (max-width: 480px) {
+  .hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-card.win.is-in, .feedback { animation: none; }
+}
+
+/* ───────── Страница «Барлық тапсырмалар» ───────── */
+.hero--tasks { background: linear-gradient(180deg, #DDEEF9 0%, var(--paper) 100%); }
+.hero--tasks .hero-grid { min-height: clamp(460px, 62svh, 580px); }
+.hero--tasks .hero-visual { width: min(100%, 520px); }
+.hero--tasks .hero-visual::before { background: var(--sky-deep); }
+.hero--tasks .hero-title { max-width: 9em; }
+.search { display: block; margin-top: 26px; max-width: 26rem; animation: fade-up 700ms 460ms var(--ease-out) both; }
+.search-name { display: block; font-weight: 650; font-size: var(--fs-sm); margin-bottom: 6px; }
+.search input { width: 100%; font: 560 1.05rem var(--font-body); min-height: 52px; padding: 12px 22px; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); }
+.search input:focus { outline: none; box-shadow: 0 0 0 4px var(--sun); }
+.found { margin: 14px 0 0; color: var(--text-muted); font-weight: 560; }
+.found b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.filter-box { display: grid; gap: 12px; margin-bottom: clamp(26px, 4vw, 40px); }
+.filter-box .filters { margin: 0; }
+.empty { display: flex; align-items: center; gap: 24px; padding: 20px 28px; background: var(--paper); border-radius: var(--r-md); font-weight: 560; }
+.empty[hidden] { display: none; }
+.empty img { width: 110px; flex: none; }
+.empty p { margin: 0; }
+@media (max-width: 960px) { .hero--tasks .hero-visual { width: min(100%, 380px); } }
+
+/* ───────── Проводник в нижнем углу (corner-guide.js) ───────── */
+.corner { --cw: clamp(160px, 18vw, 250px); --edge: clamp(6px, 2vw, 28px); position: fixed; right: 0; bottom: 0; width: 0; height: 0; z-index: 2000; }
+.corner--left { right: auto; left: 0; }
+.corner-body {
+  position: fixed; right: var(--edge); bottom: 0; width: var(--cw); height: calc(var(--cw) * 1.1);
+  padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%;
+  transition: transform 460ms var(--ease-drawer);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.corner--left .corner-body { right: auto; left: var(--edge); }
+.corner.is-peek .corner-body { transform: translateY(46%) rotate(-3deg); }
+.corner-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity 180ms var(--ease-out); filter: drop-shadow(0 -6px 14px rgba(16, 27, 56, 0.2)); pointer-events: none; }
+.corner-body img.on { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .corner.is-peek .corner-body:hover { transform: translateY(34%) rotate(-2deg); } }
+
+.corner-bubble {
+  position: fixed; right: calc(var(--edge) + var(--cw) * 0.12); bottom: calc(var(--cw) * 1.1 + 4px);
+  width: max-content; max-width: min(380px, calc(100vw - 28px));
+  background: #fff; color: var(--ink); border-radius: 22px; padding: 16px 40px 16px 20px;
+  box-shadow: 0 2px 4px rgba(16, 27, 56, 0.1), 0 26px 50px -22px rgba(16, 27, 56, 0.5);
+  opacity: 0; transform: translateY(10px) scale(0.92); transform-origin: calc(100% - 36px) 100%;
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.corner--left .corner-bubble { right: auto; left: calc(var(--edge) + var(--cw) * 0.12); transform-origin: 36px 100%; }
+.corner-bubble.on { opacity: 1; transform: none; }
+.corner-bubble::after { content: ""; position: absolute; right: 34px; bottom: -9px; width: 20px; height: 20px; background: inherit; border-radius: 0 0 6px 0; transform: rotate(45deg); }
+.corner--left .corner-bubble::after { right: auto; left: 34px; }
+.corner-bubble[data-kind="hint"] { background: #FFF4CF; }
+.corner-bubble[data-kind="ok"] { background: #DDF5EA; }
+.corner-bubble[data-kind="err"] { background: #FCE4DD; }
+.corner-bubble[data-kind="wait"] { background: #E3F1FB; }
+.corner-title { margin: 0 0 4px; font-weight: 780; letter-spacing: -0.01em; }
+.corner-bubble[data-kind="hint"] .corner-title { color: var(--hint); }
+.corner-bubble[data-kind="ok"] .corner-title { color: var(--ok); }
+.corner-bubble[data-kind="err"] .corner-title { color: var(--err); }
+.corner-text { font-size: 0.98rem; line-height: 1.5; }
+.corner-text, .corner-title { transition: opacity 140ms var(--ease-out); }
+.corner-text.is-swap, .corner-title.is-swap { opacity: 0; }
+.corner-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(16, 27, 56, 0.08); color: var(--ink); font: 700 1.1rem/1 var(--font-body); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .corner-x:hover { background: rgba(16, 27, 56, 0.16); } }
+@media (max-width: 600px) {
+  /* на телефоне проводник меньше, чтобы не закрывать жүгірткілер и кнопки */
+  .corner { --cw: 104px; --edge: 4px; }
+  .corner-bubble { right: 10px; max-width: calc(100vw - 20px); bottom: calc(var(--cw) * 1.1 + 6px); padding: 12px 38px 12px 16px; border-radius: 18px; transform-origin: calc(100% - 40px) 100%; }
+  .corner-bubble::after { right: 40px; }
+  .corner-text { font-size: 0.92rem; line-height: 1.45; }
+  .corner-ask { font-size: 1.15rem; padding: 6px 12px 7px; }
+  .corner-ask::after { right: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corner-body { transition: none; }
+  .corner-bubble { transform: none; transition: opacity 120ms linear; }
+}
+
+/* На странице с проводником текст ишары живёт в облачке: в панели остаётся только заголовок статуса */
+.has-corner .feedback span { display: none; }
+.has-corner .feedback { padding-block: 10px; }
+
+/* QR-парақ: Ержан с планшетом в карточке управления (в печать не попадает) */
+.qr-controls { position: relative; overflow: hidden; }
+.qr-pal { position: absolute; right: 22px; bottom: 0; width: 150px; pointer-events: none; }
+@media (min-width: 861px) { .qr-controls { padding-right: 210px; } }
+@media (max-width: 860px) { .qr-pal { display: none; } }
+@media print { .qr-pal { display: none; } }
+
+/* Подпись над головой проводника, пока он выглядывает из-за угла */
+.corner-ask {
+  position: fixed; right: calc(var(--edge) + var(--cw) * 0.08); bottom: calc(var(--cw) * 1.1 * 0.54 + 8px);
+  padding: 8px 16px 9px; border: 0; border-radius: 999px; background: #fff; color: var(--ink);
+  font: 600 1.45rem/1 var(--font-hand); cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(16, 27, 56, 0.1), 0 16px 30px -16px rgba(16, 27, 56, 0.5);
+  opacity: 0; transform: translateY(8px) scale(0.94); transform-origin: calc(100% - 40px) 100%; pointer-events: none;
+  transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.corner-ask::after { content: ""; position: absolute; right: 34px; bottom: -6px; width: 14px; height: 14px; background: #fff; border-radius: 0 0 4px 0; transform: rotate(45deg); }
+.corner.is-peek .corner-ask { opacity: 1; transform: none; pointer-events: auto; transition-delay: 900ms; }
+.corner--left .corner-ask { right: auto; left: calc(var(--edge) + var(--cw) * 0.08); }
+@media (prefers-reduced-motion: reduce) { .corner-ask, .corner.is-peek .corner-ask { transition: opacity 120ms linear; transform: none; } }

@@ -1,0 +1,17 @@
+{
+  "title": "Интерактивті математикалық тапсырмалар топтамасы",
+  "tasks": [
+    { "id": "t01-linear", "n": 1, "engine": "desmos", "title": "Сызықтық функция: k және b параметрлері", "grade": "7-сынып", "topic": "Алгебра", "physics": false, "aiError": false, "ready": true },
+    { "id": "t02-quadratic", "n": 2, "engine": "desmos", "title": "Квадраттық функция: парабола төбесі және түбірлері", "grade": "8–9-сынып", "topic": "Алгебра", "physics": false, "aiError": false, "ready": true },
+    { "id": "t03-system", "n": 3, "engine": "desmos", "title": "Теңдеулер жүйесін графиктік тәсілмен шешу", "grade": "7–9-сынып", "topic": "Алгебра", "physics": false, "aiError": false, "ready": true },
+    { "id": "t04-oscillation", "n": 4, "engine": "desmos", "title": "Гармоникалық тербеліс: амплитуда, период, бастапқы фаза", "grade": "10–11-сынып", "topic": "Тригонометрия", "physics": true, "aiError": false, "ready": true },
+    { "id": "t05-tangent", "n": 5, "engine": "desmos", "title": "Туынды: жанама және оның бұрыштық коэффициенті", "grade": "10–11-сынып", "topic": "Анализ", "physics": false, "aiError": false, "ready": true },
+    { "id": "t06-hooke", "n": 6, "engine": "desmos", "title": "Гук заңы: тәжірибе деректері бойынша сызықтық регрессия", "grade": "9–10-сынып", "topic": "Статистика", "physics": true, "aiError": true, "ready": true },
+    { "id": "t07-centers", "n": 7, "engine": "geogebra", "title": "Үшбұрыштың тамаша нүктелері", "grade": "8-сынып", "topic": "Геометрия", "physics": false, "aiError": false, "ready": true },
+    { "id": "t08-pythagoras", "n": 8, "engine": "geogebra", "title": "Пифагор теоремасы: динамикалық дәлелдеу", "grade": "8-сынып", "topic": "Геометрия", "physics": false, "aiError": false, "ready": true },
+    { "id": "t09-inscribed", "n": 9, "engine": "geogebra", "title": "Шеңберге іштей сызылған бұрыш", "grade": "8–9-сынып", "topic": "Геометрия", "physics": false, "aiError": false, "ready": true },
+    { "id": "t10-forces", "n": 10, "engine": "geogebra", "title": "Күштерді векторлық қосу: тең әсерлі күш", "grade": "9-сынып", "topic": "Геометрия", "physics": true, "aiError": false, "ready": true },
+    { "id": "t11-riemann", "n": 11, "engine": "geogebra", "title": "Қисықсызықты трапеция ауданы: Риман қосындылары", "grade": "11-сынып", "topic": "Анализ", "physics": false, "aiError": true, "ready": true },
+    { "id": "t12-box", "n": 12, "engine": "geogebra", "title": "Қорап көлемін оңтайландыру (3D)", "grade": "10–11-сынып", "topic": "Анализ", "physics": false, "aiError": false, "ready": true }
+  ]
+}

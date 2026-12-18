@@ -1,0 +1,116 @@
+{
+  "id": "t10-forces",
+  "engine": "geogebra",
+  "title": "Күштерді векторлық қосу: тең әсерлі күш",
+  "grade": "9-сынып",
+  "goal": "Денеге түсірілген күштердің тең әсерлі күшін векторларды параллелограмм ережесімен қосу арқылы табу.",
+  "meta": { "generatedBy": "Claude (Claude Code), қолмен тексеру қажет", "verifiedBy": "" },
+  "levels": [
+    {
+      "level": "Жеңіл",
+      "statement": "$O$ денесіне өзара перпендикуляр екі күш түсірілген: $\\vec F_1$ ($3$ Н, оңға) және $\\vec F_2$ ($4$ Н, жоғары). Тор көзінің қабырғасы $1$ Н. Сары $R$ нүктесін жылжытып, $\\vec R = \\vec F_1 + \\vec F_2$ тең әсерлі күшін салыңыз.",
+      "ggb": {
+        "commands": [
+          "O=(0,0)", "P1=(3,0)", "P2=(0,4)", "R=(1,-2)",
+          "F1=Vector(O,P1)", "F2=Vector(O,P2)", "Fr=Vector(O,R)",
+          "S=P1+P2", "D=P1-P2",
+          "g1=Segment(P1,S)", "g2=Segment(P2,S)"
+        ],
+        "labels": ["O", "R"],
+        "fixed": ["O", "P1", "P2"],
+        "hidden": ["S", "D", "P1", "P2"],
+        "hiddenUntilSolved": ["g1", "g2"],
+        "styles": { "R": "accent", "Fr": "accent", "g1": "dashed", "g2": "dashed" },
+        "captions": { "F1": "F₁", "F2": "F₂", "Fr": "R" },
+        "grid": true,
+        "axes": false,
+        "view": [-2.5, 5.5, -3, 5.5]
+      },
+      "check": { "type": "ggbNearest", "point": "R", "targets": { "x": "S", "diff": "D" } },
+      "answer": { "x": 0 },
+      "tol": 0.25,
+      "rules": [
+        { "when": [{ "v": "diff", "op": "near", "to": 0 }], "hints": [
+          "Сіз $\\vec F_1 - \\vec F_2$ айырмасын салдыңыз. Қосу үшін $\\vec F_2$ векторын $\\vec F_1$-дің ұшына көшіріңіз (үшбұрыш ережесі)."
+        ] }
+      ],
+      "fallbackHints": [
+        "Параллелограмм ережесі: $\\vec F_1$ мен $\\vec F_2$ векторларына параллелограмм тұрғызыңыз. $\\vec R$ — оның диагоналі.",
+        "Координаталар бойынша: $\\vec R = (3 + 0;\\,0 + 4)$."
+      ],
+      "solution": "$\\vec R = (3;\\,4)$, оның модулі $R = \\sqrt{3^2 + 4^2} = 5$ Н.",
+      "verify": [{ "type": "vectorSum", "point": "S", "expect": [3, 4] }],
+      "test": { "wrong": { "move": { "R": [3, -4] } }, "right": { "move": { "R": [3, 4] } } }
+    },
+    {
+      "level": "Орта",
+      "statement": "Денеге $\\vec F_1 = (4;\\,1)$ Н және $\\vec F_2 = (-1;\\,3)$ Н күштері түсірілген. Тең әсерлі күштің ұшы — $R$ нүктесін тиісті орынға жылжытыңыз.",
+      "ggb": {
+        "commands": [
+          "O=(0,0)", "P1=(4,1)", "P2=(-1,3)", "R=(-2,-2)",
+          "F1=Vector(O,P1)", "F2=Vector(O,P2)", "Fr=Vector(O,R)",
+          "S=P1+P2", "D=P1-P2",
+          "g1=Segment(P1,S)", "g2=Segment(P2,S)"
+        ],
+        "labels": ["O", "R"],
+        "fixed": ["O", "P1", "P2"],
+        "hidden": ["S", "D", "P1", "P2"],
+        "hiddenUntilSolved": ["g1", "g2"],
+        "styles": { "R": "accent", "Fr": "accent", "g1": "dashed", "g2": "dashed" },
+        "captions": { "F1": "F₁", "F2": "F₂", "Fr": "R" },
+        "grid": true,
+        "view": [-3, 6, -3, 5.5]
+      },
+      "check": { "type": "ggbNearest", "point": "R", "targets": { "x": "S", "diff": "D" } },
+      "answer": { "x": 0 },
+      "tol": 0.25,
+      "rules": [
+        { "when": [{ "v": "diff", "op": "near", "to": 0 }], "hints": [
+          "Бұл — $\\vec F_1 - \\vec F_2$. Тең әсерлі күш — векторлардың қосындысы."
+        ] }
+      ],
+      "fallbackHints": [
+        "Векторларды қосқанда сәйкес координаталары қосылады.",
+        "$\\vec R = (4 + (-1);\\,1 + 3)$."
+      ],
+      "solution": "$\\vec R = (4 - 1;\\,1 + 3) = (3;\\,4)$, $R = 5$ Н. Параллелограмм ережесі бойынша $\\vec R$ — $\\vec F_1$ мен $\\vec F_2$ векторларына тұрғызылған параллелограмның диагоналі.",
+      "verify": [{ "type": "vectorSum", "point": "S", "expect": [3, 4] }],
+      "test": { "wrong": { "move": { "R": [5, -2] } }, "right": { "move": { "R": [3, 4] } } }
+    },
+    {
+      "level": "Күрделі",
+      "statement": "Денеге $\\vec F_1 = (3;\\,1)$ Н және $\\vec F_2 = (-1;\\,2)$ Н күштері түсірілген. Дене тепе-теңдікте болуы үшін оған үшінші $\\vec F_3$ күші түсірілді. $\\vec F_3$ ұшын ($R$ нүктесін) тиісті орынға жылжытыңыз.",
+      "ggb": {
+        "commands": [
+          "O=(0,0)", "P1=(3,1)", "P2=(-1,2)", "R=(2,-1)",
+          "F1=Vector(O,P1)", "F2=Vector(O,P2)", "Fr=Vector(O,R)",
+          "S=P1+P2", "N=-(P1+P2)", "Fs=Vector(O,S)"
+        ],
+        "labels": ["O", "R"],
+        "fixed": ["O", "P1", "P2"],
+        "hidden": ["S", "N", "P1", "P2"],
+        "hiddenUntilSolved": ["Fs"],
+        "styles": { "R": "accent", "Fr": "accent", "Fs": "ok" },
+        "captions": { "F1": "F₁", "F2": "F₂", "Fr": "F₃", "Fs": "F₁ + F₂" },
+        "grid": true,
+        "view": [-3.5, 4, -4, 4]
+      },
+      "check": { "type": "ggbNearest", "point": "R", "targets": { "x": "N", "sum": "S" } },
+      "answer": { "x": 0 },
+      "tol": 0.25,
+      "rules": [
+        { "when": [{ "v": "sum", "op": "near", "to": 0 }], "hints": [
+          "Сіз $\\vec F_1 + \\vec F_2$ тең әсерлі күшін салдыңыз. Тепе-теңдік үшін барлық күштердің қосындысы нөлге тең болуы керек.",
+          "$\\vec F_3 = -(\\vec F_1 + \\vec F_2)$: модулі сондай, бағыты қарама-қарсы."
+        ] }
+      ],
+      "fallbackHints": [
+        "Тепе-теңдік шарты: $\\vec F_1 + \\vec F_2 + \\vec F_3 = \\vec 0$.",
+        "Алдымен $\\vec F_1 + \\vec F_2 = (2;\\,3)$ табыңыз, содан кейін бағытын өзгертіңіз."
+      ],
+      "solution": "$\\vec F_1 + \\vec F_2 = (2;\\,3)$. Тепе-теңдік шарты бойынша $\\vec F_3 = -(2;\\,3) = (-2;\\,-3)$ Н, $F_3 = \\sqrt{13} \\approx 3{,}6$ Н.",
+      "verify": [{ "type": "vectorSum", "point": "N", "expect": [-2, -3] }],
+      "test": { "wrong": { "move": { "R": [2, 3] } }, "right": { "move": { "R": [-2, -3] } } }
+    }
+  ]
+}

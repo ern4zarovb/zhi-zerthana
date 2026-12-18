@@ -1,0 +1,193 @@
+/* Дәрістер («Дала»): тізім, дәріс беті, баспаға арналған конспект пен шпаргалка. */
+
+/* ───────── Кейіпкерлер ───────── */
+:root { --c-aruzhan: var(--sun); --c-nursulu: var(--sky-deep); --c-bekbolat: var(--mint); --c-erzhan: var(--clay); }
+
+.hero--lecture { background: linear-gradient(180deg, #DDEEF9 0%, var(--paper) 100%); }
+.hero--lecture .hero-grid { min-height: clamp(480px, 64svh, 620px); }
+.hero--lecture .hero-visual { width: min(100%, 460px); }
+.hero--lecture .hero-title { font-size: clamp(2.1rem, 4.2vw, 3.9rem); max-width: 12em; }
+.hero--lecture .hero-lead { max-width: 34rem; }
+.hero--lecture .hero-bg path { stroke: rgba(70, 179, 230, 0.2); }
+.crumbs { margin: 0 0 18px; font-size: var(--fs-sm); font-weight: 600; }
+.crumbs a { color: var(--ink-2); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; animation: fade-up 700ms 460ms var(--ease-out) both; }
+.meta-row li { background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 650; font-size: var(--fs-sm); }
+.goals { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 34rem; animation: fade-up 700ms 560ms var(--ease-out) both; }
+.goals li { position: relative; padding-left: 30px; font-size: var(--fs-sm); line-height: 1.45; }
+.goals li::before { content: ""; position: absolute; left: 2px; top: 0.3em; width: 16px; height: 16px; border-radius: 50%; background: var(--mint); box-shadow: inset 0 0 0 4px var(--mint-soft); }
+.goals-title { margin: 28px 0 8px; font-size: var(--fs-sm); font-weight: 750; color: var(--clay-ink); }
+
+/* ───────── Мазмұн-жолақ ───────── */
+.toc { position: sticky; top: 62px; z-index: 40; background: color-mix(in srgb, var(--paper) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.toc .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.toc .wrap::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; color: var(--ink); font-weight: 650; font-size: var(--fs-sm); padding: 7px 16px; border-radius: 999px; border: 2px solid transparent; transition: background-color 160ms var(--ease-out); }
+.toc a.is-on { background: var(--ink); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .toc a:not(.is-on):hover { background: var(--paper-2); } }
+
+/* ───────── Теория: кейіпкер сөйлейді ───────── */
+.theory { display: grid; gap: clamp(40px, 6vw, 84px); }
+.talk { display: grid; grid-template-columns: minmax(150px, 270px) minmax(0, 1fr); gap: clamp(18px, 3vw, 44px); align-items: end; }
+.talk--r { grid-template-columns: minmax(0, 1fr) minmax(150px, 270px); }
+.talk--r .talk-who { order: 2; }
+.talk-who { position: relative; align-self: end; margin: 0; }
+.talk-who::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: 4%; aspect-ratio: 1; border-radius: 50%; background: var(--who, var(--sun)); z-index: 0; }
+.talk-who img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(16, 27, 56, 0.2)); }
+.talk-name { position: absolute; z-index: 2; left: 0; bottom: -6px; margin: 0; font: 600 1.6rem/1 var(--font-hand); color: var(--ink); background: #fff; padding: 4px 14px 6px; border-radius: 999px; transform: rotate(-3deg); box-shadow: var(--shadow); }
+.talk--r .talk-name { left: auto; right: 0; transform: rotate(3deg); }
+.talk-card { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 28px; padding: clamp(22px, 3vw, 36px); align-self: center; box-shadow: 0 1px 2px rgba(16, 27, 56, 0.08), 0 24px 44px -30px rgba(16, 27, 56, 0.45); }
+.talk-card::before { content: ""; position: absolute; top: 50%; left: -11px; width: 20px; height: 20px; background: #fff; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-50%) rotate(45deg); border-radius: 0 0 0 6px; }
+.talk--r .talk-card::before { left: auto; right: -11px; transform: translateY(-50%) rotate(225deg); }
+.talk-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font: 750 var(--fs-sm) var(--font-head); margin-bottom: 12px; }
+.talk-card h2 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+.talk-card p { margin: 0 0 12px; }
+.talk-card p:last-child { margin-bottom: 0; }
+
+.formula { margin: 16px 0; padding: 18px 20px; background: #FFF3C9; border-radius: 20px; text-align: center; font-size: 1.25rem; overflow-x: auto; }
+.formula .katex-display { margin: 0; }
+.note, .example { margin: 16px 0; padding: 14px 18px; border-radius: 18px; }
+.note { background: var(--sky); }
+.example { background: var(--mint-soft); }
+.note strong, .example strong { display: block; font-family: var(--font-head); font-weight: 750; margin-bottom: 2px; }
+.note p, .example p { margin: 0; }
+.talk-card ul { margin: 12px 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.talk-card ul li { position: relative; padding-left: 26px; }
+.talk-card ul li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 12px; height: 12px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
+.steps { margin: 16px 0; padding: 16px 18px; background: var(--paper); border-radius: 18px; }
+.steps strong { display: block; font-family: var(--font-head); font-weight: 750; margin-bottom: 8px; }
+.steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.steps li { counter-increment: s; position: relative; padding-left: 38px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 0.8rem var(--font-head); }
+
+/* қорытынды */
+.recap .talk-card { background: var(--mint-soft); }
+.recap .talk-card::before { background: var(--mint-soft); }
+.recap .talk-card ul li::before { background: var(--mint); }
+
+/* ───────── Тәжірибе: Нұрсұлу көрсетеді ───────── */
+.lab-head { max-width: 46rem; margin-bottom: clamp(24px, 3vw, 36px); }
+.lab-head .big { color: var(--paper); }
+.lab-head p { margin: 14px 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: #DCE6F2; }
+.tool-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 2px solid var(--paper); border-radius: 999px; margin-bottom: 22px; }
+.tool-tab { font: 700 var(--fs-sm) var(--font-head); color: var(--paper); border: 0; background: transparent; border-radius: 999px; padding: 9px 22px; min-height: 42px; cursor: pointer; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+.tool-tab[aria-selected="true"] { background: var(--sun); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .tool-tab[aria-selected="false"]:hover { background: rgba(255, 255, 255, 0.14); } }
+.lab { display: grid; grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.lab-side { display: grid; gap: 16px; }
+.lab-who { position: relative; width: min(100%, 230px); margin: 0 0 -8px 8px; z-index: 1; }
+.lab-who::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50%; background: var(--c-nursulu); }
+.lab-who-imgs { position: relative; aspect-ratio: 560 / 617; }
+.lab-who img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 180ms var(--ease-out); }
+.lab-who img.on { opacity: 1; }
+.lab-name { position: absolute; left: 100%; bottom: 14%; margin: 0 0 0 -22px; font: 600 1.55rem/1 var(--font-hand); color: var(--ink); background: #fff; padding: 4px 14px 6px; border-radius: 999px; transform: rotate(-3deg); white-space: nowrap; }
+.step-card { position: relative; background: #fff; color: var(--ink); border-radius: 26px; padding: 22px 24px 20px; }
+.step-card::before { content: ""; position: absolute; top: -9px; left: 64px; width: 20px; height: 20px; background: #fff; transform: rotate(45deg); border-radius: 6px 0 0 0; }
+.step-kicker { margin: 0 0 4px; font-size: var(--fs-xs); font-weight: 750; letter-spacing: 0.04em; color: var(--clay-ink); }
+.step-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.step-card p { margin: 0 0 12px; }
+.codes { display: grid; gap: 8px; margin: 0 0 14px; }
+.code { display: flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; border-radius: 14px; padding: 8px 8px 8px 16px; }
+.code code { flex: 1; min-width: 0; font: 600 0.95rem/1.4 "Cascadia Mono", Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+.code button { flex: none; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #fff; font: 650 var(--fs-xs) var(--font-body); padding: 6px 12px; min-height: 32px; cursor: pointer; transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out); }
+.code button:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) { .code button:hover { background: rgba(255, 255, 255, 0.3); } }
+.step-nav { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.step-nav .btn { min-height: 42px; padding: 8px 18px; }
+.step-nav .btn[disabled] { opacity: 0.35; pointer-events: none; }
+.step-nav .grow { flex: 1; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; flex: 1; }
+.dot-b { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid var(--ink); background: transparent; cursor: pointer; transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out); }
+.dot-b.is-done { background: var(--mint); border-color: var(--ink); }
+.dot-b.is-now { background: var(--sun); transform: scale(1.25); }
+.lab-graph { position: sticky; top: 112px; background: #fff; border-radius: 28px; overflow: hidden; min-height: 420px; }
+.lab-graph .live { width: 100%; height: min(72vh, 620px); min-height: 440px; }
+.live.is-loading { display: grid; place-items: center; }
+.live.is-loading::after { content: "Сызба жүктелуде…"; color: var(--text-muted); font-family: var(--font-hand); font-size: 1.8rem; }
+.live-err { padding: 28px; color: var(--err); font-weight: 600; }
+.open-hint { margin: 14px 0 0; font-size: var(--fs-sm); color: #DCE6F2; }
+.open-hint b { color: var(--sun); }
+
+/* ───────── Финал: Бекболат пен Ержан ───────── */
+.finale { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); align-items: stretch; }
+.fin-card { position: relative; display: flex; flex-direction: column; gap: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 30px; padding: clamp(22px, 2.6vw, 34px); padding-right: clamp(150px, 17vw, 230px); min-height: 330px; box-shadow: 0 1px 2px rgba(16, 27, 56, 0.08), 0 26px 46px -30px rgba(16, 27, 56, 0.5); overflow: hidden; }
+.fin-card--dl { background: var(--mint-soft); }
+.fin-card--go { background: #FFF3C9; }
+.fin-card .who { position: absolute; right: 8px; bottom: 0; width: clamp(140px, 16vw, 220px); height: auto; filter: drop-shadow(0 -4px 14px rgba(16, 27, 56, 0.2)); pointer-events: none; }
+.fin-card h2 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); margin: 0; }
+.fin-card p { margin: 0; }
+.fin-sign { font: 600 1.4rem/1 var(--font-hand); color: var(--clay-ink); }
+.fin-actions { display: grid; gap: 10px; margin-top: auto; }
+.fin-actions .btn { justify-content: flex-start; text-align: left; }
+.fin-actions .btn small { font-weight: 560; opacity: 0.8; }
+.fin-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; margin-top: auto; }
+.fin-tasks a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; color: var(--ink); text-decoration: none; font-weight: 650; line-height: 1.3; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.fin-tasks a:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .fin-tasks a:hover { background: var(--sky); transform: translateY(-2px); } }
+.fin-tasks .tn { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font: 750 0.8rem var(--font-head); }
+.next-lec { margin-top: clamp(26px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.next-lec p { margin: 0; font-weight: 650; }
+
+/* ───────── Тізім беті ───────── */
+.hero--lectures { background: linear-gradient(180deg, #DDEEF9 0%, var(--paper) 100%); }
+.hero--lectures .hero-grid { min-height: clamp(460px, 62svh, 580px); }
+.hero--lectures .hero-visual { width: min(100%, 460px); }
+.hero--lectures .hero-title { max-width: 10em; }
+.lec-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 26px 22px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.lec-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 27, 56, 0.08), 0 22px 40px -28px rgba(16, 27, 56, 0.45); transition: box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out); }
+.lec-card a { display: flex; flex-direction: column; gap: 12px; flex: 1; padding-bottom: 20px; color: inherit; text-decoration: none; }
+.lec-card .win-bar { cursor: default; }
+.lec-card .win-art { height: 150px; }
+.lec-card h3 { font-size: 1.25rem; font-weight: 750; margin: 0; padding-inline: 20px; }
+.lec-card .task-badges { padding-inline: 20px; }
+.lec-card .go { margin: auto 20px 0; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.lec-card .go::after { content: "→"; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .lec-card:hover { box-shadow: 0 2px 4px rgba(16, 27, 56, 0.1), 0 30px 48px -26px rgba(16, 27, 56, 0.55); transform: translateY(-3px); }
+  .lec-card:hover .go::after { transform: translateX(4px); }
+  .lec-card:hover .win-art { background: var(--win); }
+}
+.cast { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.cast li { position: relative; background: var(--paper); border-radius: 24px; padding: 18px 18px 0; overflow: hidden; display: flex; flex-direction: column; min-height: 300px; }
+.cast h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.cast p { margin: 0 0 8px; font-size: var(--fs-sm); line-height: 1.45; }
+.cast img { margin-top: auto; align-self: center; width: min(78%, 190px); height: auto; filter: drop-shadow(0 -4px 12px rgba(16, 27, 56, 0.16)); }
+.cast li::after { content: ""; position: absolute; left: 50%; bottom: -34%; width: 90%; aspect-ratio: 1; border-radius: 50%; background: var(--who); transform: translateX(-50%); z-index: 0; opacity: 0.9; }
+.cast img { position: relative; z-index: 1; }
+.cast li > :not(img) { position: relative; z-index: 1; }
+
+@media (max-width: 960px) {
+  .lab { grid-template-columns: 1fr; gap: 16px; }
+  /* на телефоне: сначала Нұрсұлу и шаг, сразу под ним — сызба */
+  .lab-graph { position: static; }
+  .lab-graph .live { height: min(80vh, 680px); min-height: 540px; }
+  .lab-side { gap: 10px; }
+  .lab-who { width: 150px; }
+  .open-hint { margin: 0; }
+  .finale { grid-template-columns: 1fr; }
+  .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero--lecture .hero-visual, .hero--lectures .hero-visual { width: min(100%, 340px); }
+}
+@media (max-width: 700px) {
+  .talk, .talk--r { grid-template-columns: 1fr; }
+  .talk--r .talk-who { order: 0; }
+  .talk-who { width: min(56%, 210px); margin-inline: auto; }
+  .talk-card::before, .talk--r .talk-card::before { top: -11px; left: 50%; right: auto; transform: translateX(-50%) rotate(135deg); }
+  .talk-name, .talk--r .talk-name { left: 50%; right: auto; transform: translateX(-50%) rotate(-3deg); bottom: -14px; }
+  .fin-card { padding-right: clamp(22px, 2.6vw, 34px); padding-bottom: 190px; min-height: 0; }
+  .fin-card .who { width: 160px; }
+  .lab-who { width: 150px; }
+  .lab-name { font-size: 1.3rem; }
+}
+@media (max-width: 480px) {
+  .cast { gap: 12px; }
+  .cast li { min-height: 250px; padding: 14px 14px 0; border-radius: 20px; }
+  .cast h3 { font-size: 1.05rem; }
+  .cast p { font-size: var(--fs-xs); }
+  .cast img { width: 88%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-who img, .dot-b, .code button { transition: none; }
+  .meta-row, .goals { animation: none; }
+}

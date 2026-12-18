@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Мұғалімнің ЖИ-конструкторы — ЖИ-Зертхана</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/dala.css?v=1797588946">
+  <link rel="stylesheet" href="css/app.css?v=1797588946">
+  <link rel="stylesheet" href="css/home.css?v=1797588946">
+  <link rel="stylesheet" href="css/constructor.css?v=1797588946">
+  <script type="module" src="js/constructor.js?v=1797588946"></script>
+  <script type="module" src="js/builder-guide.js?v=1797588946"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="ЖИ-Зертхана, басты бет">ЖИ-<span>Зертхана</span></a>
+      <nav aria-label="Негізгі мәзір">
+        <a href="lectures.html">Дәрістер</a>
+        <a href="tasks.html">Тапсырмалар</a>
+        <a href="index.html" class="nav-cta">Басты бет</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap builder">
+    <section class="builder-hero" aria-labelledby="b-title">
+      <div class="bh-copy">
+        <h1 id="b-title" class="bh-title">Мұғалімнің ЖИ-конструкторы</h1>
+        <p class="bh-lead">Есептің мәтінін жазыңыз немесе фотосын жүктеңіз. Gemini есепті талдап, Desmos немесе GeoGebra сызбасын және коэффициенттер жүгірткілерін құрастырады. Оқушы жүгірткілерді жылжытып, өзгерісті нақты уақытта көреді.</p>
+        <div class="tour" id="tour">
+          <div class="tour-bubble" role="region" aria-label="Бекболаттың нұсқаулығы" aria-live="polite">
+            <img class="tour-ava" src="img/guides/bekbolat-explaining_open.webp" alt="" width="72" height="72" style="width:72px;height:72px;object-fit:cover;object-position:50% 6%;border-radius:50%;background:#A9E3C7;flex:none">
+            <div class="tour-body">
+            <p class="tour-step" id="tour-step"></p>
+            <p class="tour-text" id="tour-text"></p>
+            <div class="tour-actions">
+              <button id="tour-prev" class="btn btn--ghost btn--sm" type="button" hidden>Артқа</button>
+              <button id="tour-next" class="btn btn--sm" type="button">Бастайық</button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Иллюстрация: есеп → Gemini → интерактивті тапсырма (декоративная, только SVG/HTML) -->
+      <figure class="bh-art" aria-hidden="true">
+        <div class="bh-note">
+          <span class="bh-note-tag">Есеп</span>
+          <p>y = x² − 4x + 3<br>параболасының төбесін және түбірлерін табыңыз.</p>
+        </div>
+        <svg class="bh-arrow" viewBox="0 0 120 120"><path d="M14 8 C 2 60 40 104 104 100"/><path d="M90 88 L105 100 L90 112"/></svg>
+        <span class="bh-ai">ЖИ</span>
+        <div class="bh-win">
+          <div class="bh-win-bar"><span>Тапсырма</span><i></i><i></i><i></i></div>
+          <svg class="bh-plot" viewBox="0 0 260 170">
+            <path class="ax" d="M10 100 H250 M30 10 V160"/>
+            <path class="crv" d="M20 4 Q130 246 240 4"/>
+            <path class="sym" d="M130 14 V158"/>
+            <circle class="pt pt--r" cx="80" cy="100" r="6"/>
+            <circle class="pt pt--r" cx="180" cy="100" r="6"/>
+            <circle class="pt pt--v" cx="130" cy="125" r="7"/>
+          </svg>
+          <div class="bh-sl"><b>a</b><span class="tr"><span class="th" style="--p:62%"></span></span></div>
+          <div class="bh-sl"><b>b</b><span class="tr"><span class="th th--move" style="--p:30%"></span></span></div>
+          <div class="bh-check"><span>Тексеру</span><em>✓ Дұрыс!</em></div>
+        </div>
+      </figure>
+    </section>
+
+    <div class="builder-grid">
+      <form id="builder-form" class="card builder-form" novalidate>
+        <fieldset class="field-group" data-tour="api">
+          <legend>Gemini API</legend>
+          <p id="key-server" class="key-state" hidden></p>
+          <div id="key-manual" class="field-group" hidden>
+            <label for="api-key">API кілті</label>
+            <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="••••••••">
+            <p class="help">Кілтті aistudio.google.com сайтынан алуға болады.</p>
+          </div>
+          <div id="access-box" class="field-group" hidden>
+            <label for="access-code">Қолжетімділік коды</label>
+            <input id="access-code" type="password" autocomplete="off" spellcheck="false" placeholder="••••••••">
+            <p class="help">Кодты сайт иесі (мұғалім) береді. Ол тек осы браузерде сақталады.</p>
+          </div>
+          <label for="model">Модель</label>
+          <input id="model" list="model-list" autocomplete="off" spellcheck="false">
+          <datalist id="model-list"></datalist>
+        </fieldset>
+
+        <fieldset class="field-group" data-tour="task">
+          <legend>Есеп</legend>
+          <label for="task-text">Есептің мәтіні</label>
+          <textarea id="task-text" rows="5" placeholder="Мысалы: y = x² − 4x + 3 параболасының төбесін және түбірлерін табыңыз."></textarea>
+          <div class="photo-row">
+            <label class="btn btn--ghost btn--sm file-btn" for="task-photo">Фото жүктеу</label>
+            <input id="task-photo" type="file" accept="image/*" capture="environment" class="visually-hidden">
+            <span id="photo-name" class="help">Фото таңдалмаған</span>
+          </div>
+          <div id="photo-preview" class="photo-preview" hidden>
+            <button id="photo-remove" class="btn btn--ghost btn--sm" type="button">Фотоны алып тастау</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group" data-tour="opts">
+          <legend>Баптаулар</legend>
+          <div class="choice" role="radiogroup" aria-label="Құрал">
+            <span class="choice-label">Құрал</span>
+            <label><input type="radio" name="engine" value="desmos" checked> Desmos</label>
+            <label><input type="radio" name="engine" value="geogebra"> GeoGebra</label>
+          </div>
+          <div class="choice" role="radiogroup" aria-label="Деңгейлер саны">
+            <span class="choice-label">Деңгейлер</span>
+            <label><input type="radio" name="levels" value="1"> 1</label>
+            <label><input type="radio" name="levels" value="3" checked> 3 (жеңіл, орта, күрделі)</label>
+          </div>
+          <label for="grade">Сынып</label>
+          <select id="grade">
+            <option value="">Автоматты түрде</option>
+            <option>5-сынып</option><option>6-сынып</option><option>7-сынып</option><option>8-сынып</option>
+            <option>9-сынып</option><option>10-сынып</option><option>11-сынып</option>
+          </select>
+        </fieldset>
+
+        <div class="actions" data-tour="go">
+          <button id="generate" class="btn" type="submit">Тапсырманы құрастыру</button>
+          <button id="stop" class="btn btn--ghost" type="button" hidden>Тоқтату</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="builder-result" aria-label="Нәтиже" data-tour="result">
+        <div id="empty-state" class="card empty-state">
+          <h2>Мұнда тапсырма пайда болады</h2>
+          <p>Gemini құрастырған тапсырма автоматты түрде тексеріледі: математикалық жауап, жүгірткілер, ишаралар,
+            терминдер және сызба командалары. Қате табылса, Gemini-ге түзетуге қайта жіберіледі (2 ретке дейін). Тексеруден өткен тапсырма каталогтың «ЖИ-шеберхана» бөліміне өзі қосылады.</p>
+        </div>
+
+        <div id="result" hidden>
+          <div class="card report">
+            <h2>Тексеру нәтижесі</h2>
+            <p id="understood" class="understood"></p>
+            <ol id="iterations" class="iterations"></ol>
+            <ul id="problems" class="problems"></ul>
+            <div id="published" class="published" hidden>
+              <strong></strong>
+              <a class="btn btn--sm" href="#" target="_blank" rel="noopener">Оқушы ретінде ашу</a>
+              <a class="btn btn--ghost btn--sm" href="tasks.html#workshop">Каталогта көру</a>
+            </div>
+            <div class="actions">
+              <button id="save" class="btn" type="button" hidden>Сақтау және оқушы ретінде ашу</button>
+              <button id="download" class="btn btn--ghost" type="button">JSON жүктеп алу</button>
+            </div>
+          </div>
+
+          <div id="preview" class="preview">
+            <p class="preview-label">Алдын ала қарау — оқушы осылай көреді</p>
+            <div class="task-layout preview-layout">
+              <section class="task-panel card">
+                <div id="task-meta" class="task-meta"></div>
+                <h1 id="task-title"></h1>
+                <p id="task-goal" class="task-goal"></p>
+                <div id="levels" class="level-tabs" role="tablist" aria-label="Қиындық деңгейі"></div>
+                <div class="statement-box"><h2>Шарты</h2><p id="statement"></p></div>
+                <div id="controls" class="controls"></div>
+                <div class="actions">
+                  <button id="check" class="btn" type="button">Тексеру</button>
+                  <button id="show-solution" class="btn btn--ghost" type="button" hidden>Шешімін көру</button>
+                  <button id="next-level" class="btn btn--ghost" type="button" hidden>Келесі деңгей →</button>
+                </div>
+                <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+                <div id="solution" class="solution" hidden><h3>Шешімі</h3><p></p></div>
+              </section>
+              <section class="graph-panel card" aria-label="Интерактивті сызба">
+                <div id="graph" class="graph"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card saved">
+      <div class="saved-head">
+        <h2>ЖИ-шеберхана: құрастырылған тапсырмалар</h2>
+        <button id="export-log" class="btn btn--ghost btn--sm" type="button">Генерация журналын жүктеп алу</button>
+      </div>
+      <p id="saved-hint" class="help"></p>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

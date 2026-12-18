@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /constructor.html
+Disallow: /qr.html
+Disallow: /api/
+# Строка Sitemap добавляется командой: python scripts/make_seo.py https://ВАШ-САЙТ
