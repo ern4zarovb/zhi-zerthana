@@ -37,7 +37,7 @@ async function initMode() {
     manual.hidden = true;
     info.hidden = false;
     info.className = "key-state is-ok";
-    info.textContent = "Кілт Cloudflare Worker-де қорғалған: браузерге жіберілмейді. Тапсырмалар осы браузерде сақталады.";
+    info.textContent = "Кілт прокси-серверде қорғалған: браузерге жіберілмейді. Тапсырмалар осы браузерде сақталады.";
     $("#access-box").hidden = !server.needsCode;
     setKey("");
   } else if (server.server) {
