@@ -38,7 +38,7 @@ async function initMode() {
     info.hidden = false;
     info.className = "key-state is-ok";
     info.textContent = "Кілт прокси-серверде қорғалған: браузерге жіберілмейді. Тапсырмалар осы браузерде сақталады.";
-    $("#access-box").hidden = !server.needsCode;
+    $("#access-box").hidden = true; // код вшит в config.js
     setKey("");
   } else if (server.server) {
     manual.hidden = true;

@@ -1,7 +1,7 @@
 // Вызов Gemini API (generateContent).
 // Основной режим — через server.py: ключ хранится на компьютере учителя вне проекта, браузер его не видит.
 // Запасной режим (сайт без сервера) — ключ в localStorage, запрос прямо на generativelanguage.googleapis.com.
-import { WORKER_URL } from "./config.js";
+import { WORKER_URL, ACCESS_CODE } from "./config.js";
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 const KEY_STORAGE = "zhi-zerthana-gemini-key";
 const MODEL_STORAGE = "zhi-zerthana-gemini-model";
@@ -18,7 +18,7 @@ export const setKey = (k) => (k ? localStorage.setItem(KEY_STORAGE, k.trim()) : 
 export const getModel = () => localStorage.getItem(MODEL_STORAGE) || MODELS[0].id;
 export const setModel = (m) => localStorage.setItem(MODEL_STORAGE, m.trim());
 
-export const getCode = () => localStorage.getItem(CODE_STORAGE) || "";
+export const getCode = () => localStorage.getItem(CODE_STORAGE) || ACCESS_CODE;
 export const setCode = (c) => (c ? localStorage.setItem(CODE_STORAGE, c.trim()) : localStorage.removeItem(CODE_STORAGE));
 
 export class GeminiError extends Error {}
